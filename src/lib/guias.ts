@@ -44,6 +44,7 @@ const P = {
   ventana: { href: '/cajas/caja-ventana-corazon', name: 'Caja de ventana de corazón' },
   crema: { href: '/cajas/caja-crema-te-amo', name: 'Caja crema Te amo' },
   cartas: { href: '/cartas-personalizadas', name: 'Cartas personalizadas' },
+  hombre: { href: '/desayunos-sorpresa-para-hombre', name: 'Desayunos sorpresa para hombre' },
 };
 
 const entrega: FaqItem = {
@@ -564,7 +565,7 @@ const queRegalar: Guide[] = [
           'Para un cumpleaños de 40 funciona algo que le cambie la mañana: un desayuno que llega a su casa con una nota tuya.',
         ],
         items: [
-          { t: 'Desayuno sorpresa', d: 'Café o té, delicias artesanales, una taza y una nota escrita a mano.', links: [P.madera, P.carton] },
+          { t: 'Desayuno sorpresa', d: 'Café o té, delicias artesanales, una taza y una nota escrita a mano.', links: [P.hombre, P.madera] },
         ],
       },
       {

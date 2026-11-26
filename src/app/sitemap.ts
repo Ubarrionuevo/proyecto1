@@ -9,6 +9,7 @@ const routes = [
   '/catalogo',
   '/desayunos-sorpresa-catamarca',
   '/meriendas-sorpresa-catamarca',
+  '/desayunos-sorpresa-para-hombre',
   '/ramos-de-golosinas-catamarca',
   '/dia-de-la-madre',
   '/navidad',

@@ -70,7 +70,7 @@ const paraQuien = [
     d: 'Para tu papá, tu novio, tu hermano o un amigo: el ramo futbolero con camiseta y escudos de su equipo, un ramo de chocolates o un desayuno sorpresa para el 25 a la mañana.',
     links: [
       { href: '/ramos/ramo-futbolero', name: 'Ramo futbolero' },
-      { href: '/ramos/ramo-de-chocolates', name: 'Ramo de chocolates' },
+      { href: '/desayunos-sorpresa-para-hombre', name: 'Desayuno sorpresa para hombre' },
       { href: '/guias-de-regalo/que-regalarle-a-un-hombre', name: 'Más ideas para un hombre' },
     ],
   },

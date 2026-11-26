@@ -54,6 +54,7 @@ function body() {
     `- [Catálogo](${url('/catalogo')})`,
     `- [Desayunos sorpresa en Catamarca](${url('/desayunos-sorpresa-catamarca')})`,
     `- [Meriendas sorpresa en Catamarca](${url('/meriendas-sorpresa-catamarca')})`,
+    `- [Desayunos sorpresa para hombre](${url('/desayunos-sorpresa-para-hombre')})`,
     `- [Ramos de golosinas en Catamarca](${url('/ramos-de-golosinas-catamarca')})`,
     `- [Regalos para el Día de la Madre](${url('/dia-de-la-madre')})`,
     `- [Regalos de Navidad](${url('/navidad')})`,

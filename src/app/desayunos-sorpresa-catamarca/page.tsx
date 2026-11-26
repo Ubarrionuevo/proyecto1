@@ -148,6 +148,13 @@ export default function DesayunosPage() {
               : la misma caja, entregada a la tarde.
             </p>
             <p>
+              ¿Es para tu novio, tu papá o un amigo? Mirá los{' '}
+              <Link href="/desayunos-sorpresa-para-hombre" className="link-underline font-bold text-ink">
+                desayunos sorpresa para hombre
+              </Link>
+              , con la idea de sumarle el ramo futbolero de su club.
+            </p>
+            <p>
               Los motivos son los de siempre: un cumpleaños, un aniversario, un agradecimiento o un
               regalo espontáneo. Para octubre, mirá los{' '}
               <Link href="/dia-de-la-madre" className="link-underline font-bold text-ink">

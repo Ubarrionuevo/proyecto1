@@ -13,6 +13,7 @@ export const pageLinks = [
   { href: '/catalogo', label: 'Catálogo' },
   { href: '/desayunos-sorpresa-catamarca', label: 'Desayunos sorpresa' },
   { href: '/meriendas-sorpresa-catamarca', label: 'Meriendas sorpresa' },
+  { href: '/desayunos-sorpresa-para-hombre', label: 'Desayunos para hombre' },
   { href: '/ramos-de-golosinas-catamarca', label: 'Ramos de golosinas' },
   { href: '/regalos-personalizados-catamarca', label: 'Regalos personalizados' },
   { href: '/cartas-personalizadas', label: 'Cartas personalizadas' },
