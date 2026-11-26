@@ -22,7 +22,7 @@ import { countryLinks, originLinks, siteConfig } from '@/lib/site';
 export const metadata: Metadata = pageMetadata({
   title: 'Regalos de Navidad y Fin de Año a Domicilio en Catamarca | LaPrincesaCta',
   description:
-    'Desayunos sorpresa, ramos de golosinas y cajas con chocolates para regalar en Navidad, a domicilio en Catamarca. Mandalos desde donde estés y recibí foto de la entrega.',
+    'Regalos de Navidad para hombre, mujer y mamá a domicilio en Catamarca: desayunos sorpresa, ramos de golosinas y chocolates. Pedidos hasta el 25/12, con foto de la entrega.',
   path: '/navidad',
 });
 
@@ -58,6 +58,38 @@ const ideas = [
     links: [
       { href: '/ramos/ramo-de-peluche', name: 'Ramo de peluche' },
       { href: '/ramos/ramo-futbolero', name: 'Ramo futbolero' },
+    ],
+  },
+];
+
+/* Búsquedas con volumen (Ubersuggest, AR, nov 2026): "regalos de navidad para
+   hombre" 320/mes, "para una mujer" 210, "para mamá" 20. Solo productos reales. */
+const paraQuien = [
+  {
+    t: 'Regalos de Navidad para hombre',
+    d: 'Para tu papá, tu novio, tu hermano o un amigo: el ramo futbolero con camiseta y escudos de su equipo, un ramo de chocolates o un desayuno sorpresa para el 25 a la mañana.',
+    links: [
+      { href: '/ramos/ramo-futbolero', name: 'Ramo futbolero' },
+      { href: '/ramos/ramo-de-chocolates', name: 'Ramo de chocolates' },
+      { href: '/guias-de-regalo/que-regalarle-a-un-hombre', name: 'Más ideas para un hombre' },
+    ],
+  },
+  {
+    t: 'Regalos de Navidad para mujer',
+    d: 'Para tu novia, tu hermana o una amiga: un ramo de golosinas, una caja con chocolates en forma de corazón o un desayuno sorpresa con taza personalizada.',
+    links: [
+      { href: '/ramos/ramo-comun', name: 'Ramo de golosinas' },
+      { href: '/cajas/caja-ventana-corazon', name: 'Caja de ventana de corazón' },
+      { href: '/guias-de-regalo/que-regalarle-a-una-amiga', name: 'Más ideas para una amiga' },
+    ],
+  },
+  {
+    t: 'Regalos de Navidad para mamá',
+    d: 'Un desayuno sorpresa para que el 24 o el 25 arranque sin cocinar, con tu saludo escrito a mano en la nota. Si no llegás a la mesa, te mandamos la foto de la entrega.',
+    links: [
+      { href: '/desayunos/caja-de-madera', name: 'Desayuno en caja de madera' },
+      { href: '/ramos/ramo-de-chocolates', name: 'Ramo de chocolates' },
+      { href: '/guias-de-regalo/que-regalarle-a-mama', name: 'Más ideas para mamá' },
     ],
   },
 ];
@@ -151,6 +183,31 @@ export default function NavidadPage() {
               <h3 className="font-display text-xl font-semibold text-ink">{idea.para}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{idea.texto}</p>
               <ul className="mt-4 space-y-2 text-sm">
+                {idea.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="group inline-flex items-center gap-2 font-bold text-ink link-underline"
+                    >
+                      {link.name}
+                      <ArrowIcon className="w-3.5 h-3.5 text-berry transition-transform duration-200 group-hover:translate-x-1" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <h2 className="display-md mt-14 text-ink text-balance">
+          Regalos de Navidad para hombre, para mujer y para mamá
+        </h2>
+        <div className="mt-6 grid gap-4">
+          {paraQuien.map((idea) => (
+            <div key={idea.t} className="rounded-3xl border border-rule bg-paper-card p-6">
+              <h3 className="font-display text-xl font-semibold text-ink">{idea.t}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{idea.d}</p>
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                 {idea.links.map((link) => (
                   <li key={link.href}>
                     <Link

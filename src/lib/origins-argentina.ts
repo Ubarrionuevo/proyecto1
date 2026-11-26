@@ -822,8 +822,8 @@ const localidad = ({
 }): OriginData => ({
   path: `/enviar-regalo-a-catamarca/desde-${slug}`,
   crumb: `Desde ${nombre}`,
-  title: `Regalo desde ${nombre} a la Capital de Catamarca | LaPrincesaCta`,
-  description: `Estás en ${nombre} y querés sorprender a alguien que vive en la Capital de Catamarca: pedí por WhatsApp un desayuno sorpresa o un ramo y te mandamos foto de la entrega.`,
+  title: `Regalos desde ${nombre} a la Capital: Desayunos y Ramos | LaPrincesaCta`,
+  description: `¿Estás en ${nombre} y alguien que querés vive en la Capital de Catamarca? Le llevamos un desayuno sorpresa o un ramo de golosinas a su puerta y te mandamos foto de la entrega.`,
   label: `Desde ${nombre}`,
   h1: `Desde ${nombre}, un regalo para alguien en la Capital`,
   whatsapp: `un regalo desde ${nombre} para alguien en la Capital`,

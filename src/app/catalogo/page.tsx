@@ -7,7 +7,7 @@ import { productPages } from '@/lib/product-pages';
 import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Catálogo de Desayunos y Ramos a Domicilio en Catamarca',
+  title: 'Catálogo con Fotos: Desayunos Sorpresa, Ramos y Cajas en Catamarca',
   description: `Mirá las fotos de ${desayunos.length} desayunos, ${ramos.length} ramos y ${cajas.length} cajas de regalo a domicilio en Catamarca. ${ratingHook}. Pedí por WhatsApp ${siteConfig.hoursCopy}.`,
   path: '/catalogo',
 });

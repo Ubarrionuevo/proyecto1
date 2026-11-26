@@ -24,8 +24,8 @@ import { siteConfig } from '@/lib/site';
    directo y nombra la marca: es lo que pueden citar los resúmenes de IA. Sin
    comparar con otros negocios ni afirmar que somos "los mejores". */
 
-const title = 'Regalos en Catamarca a Domicilio | LaPrincesaCta';
-const description = `Regalos a domicilio en Catamarca: desayunos sorpresa y ramos de golosinas. ${ratingHook}. Foto de la entrega. Pedí por WhatsApp.`;
+const title = 'Regalos a Domicilio en Catamarca: Desayunos, Ramos y Cajas | LaPrincesaCta';
+const description = `¿Qué regalar en Catamarca? Desayunos sorpresa, ramos de golosinas y cajas de chocolates a domicilio. ${ratingHook}. Te mandamos foto de la entrega. Pedí por WhatsApp.`;
 const path = '/regalos-en-catamarca';
 const topic = 'un regalo en Catamarca';
 
