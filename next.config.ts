@@ -13,6 +13,15 @@ const nextConfig: NextConfig = {
         destination: "https://www.laprincesacta.com.ar/:path*",
         statusCode: 301,
       },
+      /* La ficha de Google Business todavía enlaza a la dirección vieja de
+         Vercel y no se puede editar hasta verificarla. Solo este host exacto:
+         las vistas previas de Vercel (otros *.vercel.app) siguen andando. */
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "proyecto1-omega-nine.vercel.app" }],
+        destination: "https://www.laprincesacta.com.ar/:path*",
+        statusCode: 301,
+      },
     ];
   },
 
