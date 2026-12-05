@@ -20,7 +20,8 @@ import { countryLinks, originLinks, siteConfig } from '@/lib/site';
    y el 25 se trabaja hasta las 20 h. */
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Regalos de Navidad y Fin de Año a Domicilio en Catamarca | LaPrincesaCta',
+  /* ≤60 caracteres para que Google no corte el título. */
+  title: 'Regalos de Navidad a Domicilio en Catamarca | LaPrincesaCta',
   description:
     'Regalos de Navidad para hombre, mujer y mamá a domicilio en Catamarca: desayunos sorpresa, ramos de golosinas y chocolates. Pedidos hasta el 25/12, con foto de la entrega.',
   path: '/navidad',

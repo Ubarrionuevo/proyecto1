@@ -13,6 +13,7 @@ import {
   ReviewPop,
 } from '@/components/home/PopHome';
 import QuickFacts from '@/components/QuickFacts';
+import SeasonalBanner from '@/components/SeasonalBanner';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import Faq from '@/components/Faq';
@@ -29,6 +30,8 @@ export default function Home() {
       <Navbar />
       <PopHero />
       <PopTicker />
+      {/* Enlace de temporada con texto descriptivo, además de la barra de arriba. */}
+      <SeasonalBanner />
 
       <DesayunosPop />
       <RamosPop />
