@@ -15,6 +15,9 @@ export const siteConfig = {
   city: 'San Fernando del Valle de Catamarca',
   /* Misma dirección que el perfil de Google (confirmada por el dueño). */
   streetAddress: 'Hualfín 28',
+  postalCode: 'K4700ABC',
+  /* Coordenadas del pin de la ficha de Google Maps (12/12/2026). */
+  geo: { latitude: -28.4519984, longitude: -65.7930054 },
   region: 'Catamarca',
   country: 'AR',
   hours: 'Lunes a domingo, 8 a 23:30 h',
@@ -33,7 +36,7 @@ export const siteConfig = {
      sigue publicada porque es evergreen. */
   seasonalBanner: { enabled: true, label: 'Navidad', href: '/navidad' },
   googleRating: '5.0',
-  googleReviews: 50,
+  googleReviews: 58,
   /* Ficha real de Google Maps (verificada). Se usa para el enlace de opiniones
      y para el bloque de reseñas: al tocar, abre la ficha del negocio. */
   googleMapsUrl:

@@ -28,8 +28,14 @@ export function localBusinessJsonLd() {
       '@type': 'PostalAddress',
       streetAddress: siteConfig.streetAddress,
       addressLocality: siteConfig.city,
+      postalCode: siteConfig.postalCode,
       addressRegion: siteConfig.region,
       addressCountry: siteConfig.country,
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: siteConfig.geo.latitude,
+      longitude: siteConfig.geo.longitude,
     },
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
