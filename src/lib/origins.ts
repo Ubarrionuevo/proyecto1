@@ -172,7 +172,7 @@ export const origins: Record<'peru' | 'italia' | 'suiza' | 'provincias', OriginD
     timeTitle: 'Organizate con la diferencia horaria',
     time: [
       'Suiza va 4 horas adelante de Argentina durante el invierno europeo y 5 horas durante el verano europeo. Por ejemplo, si escribís a las 9 en Zúrich, en Catamarca son las 5 o las 4.',
-      `Nuestro horario es de ${openHour} a ${fmtHour(closeHour)} h, hora de Argentina, así que antes del mediodía suizo todavía no arrancamos. Podés dejarnos el mensaje cuando quieras y lo vemos apenas abrimos, a las ${localHour(openHour, 4)} de Suiza en invierno y a las ${localHour(openHour, 5)} en verano.`,
+      `Nuestro horario es de ${openHour} a ${fmtHour(closeHour)} h, hora de Argentina, así que a la mañana temprano de Suiza todavía no arrancamos. Podés dejarnos el mensaje cuando quieras y lo vemos apenas abrimos, a las ${localHour(openHour, 4)} de Suiza en invierno y a las ${localHour(openHour, 5)} en verano.`,
     ],
     paymentTitle: 'Cómo pagás desde Suiza',
     payment: [pagoCuentaArgentina, pagoPrex],
