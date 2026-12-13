@@ -52,7 +52,7 @@ export default function Navbar() {
   return (
     <header
       className={`sticky top-0 z-50 bg-paper border-b border-rule transition-shadow duration-300 ${
-        scrolled ? 'shadow-[0_6px_16px_-12px_rgb(36_26_20/0.5)]' : ''
+        scrolled ? 'shadow-[0_3px_0_0_var(--color-plum)]' : ''
       }`}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
@@ -62,7 +62,8 @@ export default function Navbar() {
             href="/"
             className="flex items-baseline gap-2 shrink-0 group transition-opacity duration-200 hover:opacity-70"
           >
-            <span className="pop-display text-[1.7rem] sm:text-[2rem] text-ink leading-none">
+            {/* El logo queda angosto: es la marca, no cambia con el estilo de los títulos. */}
+            <span className="pop-display text-[1.7rem] sm:text-[2rem] text-ink leading-none [font-variation-settings:'wdth'_75,'opsz'_96] tracking-[-0.01em]">
               LaPrincesa
               <span className="text-berry">Cta</span>
             </span>
@@ -87,7 +88,10 @@ export default function Navbar() {
 
           {/* Rating + WhatsApp */}
           <div className="flex items-center gap-3 sm:gap-5">
-            <GoogleRating size="sm" hideCount className="hidden sm:inline-flex" />
+            {/* Envuelto: el componente trae inline-flex y le ganaba a "hidden". */}
+            <span className="hidden sm:block">
+              <GoogleRating size="sm" hideCount />
+            </span>
 
             {/* Menú mobile */}
             <button

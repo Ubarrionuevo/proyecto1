@@ -9,8 +9,9 @@
   --color-paper-card: #ffffff;
   --color-ink: #2b1530;
   --color-ink-soft: #5e4560;
-  --color-rule: #f1d6cb;
-  --color-rule-soft: #f7e4dc;
+  /* Estilo tipo Gumroad: las líneas son oscuras y finas en todo el sitio. */
+  --color-rule: #2b1530;
+  --color-rule-soft: #2b1530;
 
   /* Acentos */
   --color-berry: #d6246e;
@@ -34,6 +35,17 @@
   --color-fuchsia: #d6246e;
   --color-fuchsia-deep: #b01a59;
   --font-pop: var(--font-bricolage), system-ui, sans-serif;
+
+  /* Esquinas casi rectas (estilo tipo Gumroad). Los círculos (rounded-full)
+     no cambian. */
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.5rem;
+  --radius-3xl: 0.625rem;
+
+  /* Sombra dura, sin difuminado. */
+  --shadow-brut: 4px 4px 0 0 #2b1530;
+  --shadow-brut-sm: 3px 3px 0 0 #2b1530;
 
   /* Dos tipografias: Bricolage Grotesque para titulos y Karla para texto corrido. */
   --font-display: var(--font-bricolage), system-ui, sans-serif;
@@ -61,8 +73,8 @@ h4,
 .font-display {
   font-family: var(--font-display);
   font-weight: 700;
-  font-variation-settings: "wdth" 85;
-  letter-spacing: -0.01em;
+  font-variation-settings: "wdth" 100;
+  letter-spacing: -0.02em;
 }
 
 /* ── Editorial primitives ─────────────────────────────────────── */
@@ -106,10 +118,13 @@ h4,
   background: var(--color-berry);
   color: #fff;
   font-weight: 700;
-  border-radius: 999px;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-plum);
+  box-shadow: var(--shadow-brut-sm);
   cursor: pointer;
   transition:
-    transform 140ms ease,
+    transform 120ms ease,
+    box-shadow 120ms ease,
     background-color 140ms ease;
 }
 @media (hover: hover) {
@@ -120,7 +135,8 @@ h4,
 /* Press: el boton se achica apenas.
    90ms para que se sienta inmediato, sin delay perceptible. */
 .sticker:active {
-  transform: scale(0.985);
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 var(--color-plum);
   transition-duration: 90ms;
 }
 .sticker:focus-visible {
@@ -131,14 +147,13 @@ h4,
 /* Variante outline: texto y borde en berry (#c0304f), fondo transparente.
    El borde va con sombra interna para no cambiar el tamaño del boton. */
 .sticker-outline {
-  background: transparent;
-  color: var(--color-berry);
-  box-shadow: inset 0 0 0 2px var(--color-berry);
+  background: #fff;
+  color: var(--color-plum);
 }
 @media (hover: hover) {
   .sticker-outline:hover {
-    background: color-mix(in srgb, var(--color-berry) 8%, transparent);
-    color: var(--color-berry-deep);
+    background: var(--color-lemon);
+    color: var(--color-plum);
   }
 }
 
@@ -179,22 +194,21 @@ h4,
 .display-md {
   font-family: var(--font-pop);
   font-weight: 800;
-  font-variation-settings: "wdth" 75, "opsz" 96;
-  text-transform: uppercase;
-  letter-spacing: -0.005em;
+  font-variation-settings: "wdth" 100, "opsz" 96;
+  letter-spacing: -0.035em;
   font-style: normal;
 }
 .display-xl {
-  font-size: clamp(3rem, 14vw, 6.5rem);
-  line-height: 0.9;
+  font-size: clamp(2.6rem, 12vw, 6rem);
+  line-height: 0.95;
 }
 .display-lg {
-  font-size: clamp(2.4rem, 11vw, 5rem);
-  line-height: 0.92;
+  font-size: clamp(2.2rem, 10vw, 4.5rem);
+  line-height: 0.98;
 }
 .display-md {
-  font-size: clamp(1.75rem, 7.5vw, 3rem);
-  line-height: 0.95;
+  font-size: clamp(1.7rem, 7vw, 2.75rem);
+  line-height: 1;
 }
 
 /* Polaroid: marco de papel, rotacion sutil, sombra fisica minima.
@@ -203,17 +217,18 @@ h4,
 .polaroid {
   --rot: 0deg;
   background: var(--color-paper-card);
-  border-radius: 1.25rem;
+  border-radius: 0.5rem;
   padding: 9px 9px 34px;
-  box-shadow: 0 1px 3px rgb(36 26 20 / 0.14);
+  border: 1px solid var(--color-plum);
+  box-shadow: var(--shadow-brut-sm);
   transform: rotate(var(--rot));
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 320ms ease;
 }
 @media (hover: hover) {
   .polaroid:hover {
-    transform: rotate(0deg) translateY(-4px);
-    box-shadow: 0 8px 18px rgb(36 26 20 / 0.16);
+    transform: rotate(0deg) translate(-2px, -2px);
+    box-shadow: var(--shadow-brut);
   }
   .polaroid:hover .zoom-media {
     transform: scale(1.045);
@@ -223,7 +238,7 @@ h4,
 @media (pointer: coarse) {
   .polaroid:hover {
     transform: rotate(var(--rot));
-    box-shadow: 0 1px 3px rgb(36 26 20 / 0.14);
+    box-shadow: var(--shadow-brut-sm);
   }
   .polaroid:hover .zoom-media {
     transform: none;
@@ -234,7 +249,7 @@ h4,
 .polaroid img,
 .polaroid video,
 .polaroid > span {
-  border-radius: 0.85rem;
+  border-radius: 0.3rem;
 }
 
 /* Zoom muy leve de la foto dentro de un contenedor con overflow hidden.
@@ -415,19 +430,18 @@ h4,
 .pop-display {
   font-family: var(--font-pop);
   font-weight: 800;
-  font-variation-settings: "wdth" 75, "opsz" 96;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-  line-height: 0.9;
+  font-variation-settings: "wdth" 100, "opsz" 96;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
 }
 .pop-xl {
-  font-size: clamp(3rem, 15vw, 6.5rem);
+  font-size: clamp(2.75rem, 13vw, 6rem);
 }
 .pop-lg {
-  font-size: clamp(2.5rem, 12vw, 5rem);
+  font-size: clamp(2.2rem, 10.5vw, 4.5rem);
 }
 .pop-md {
-  font-size: clamp(1.9rem, 8.5vw, 3.25rem);
+  font-size: clamp(1.8rem, 8vw, 3rem);
 }
 .pop-kicker {
   font-family: var(--font-body);
@@ -445,13 +459,16 @@ h4,
   gap: 0.6rem;
   min-height: 3.5rem;
   padding: 0 1.6rem;
-  border-radius: 999px;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-plum);
+  box-shadow: var(--shadow-brut);
   font-weight: 700;
   font-size: 1rem;
-  transition: transform 160ms ease, background-color 160ms ease;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 160ms ease;
 }
 .pop-btn:active {
-  transform: scale(0.97);
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 0 var(--color-plum);
 }
 .pop-btn:focus-visible {
   outline: 3px solid var(--color-plum);
@@ -478,6 +495,40 @@ h4,
 
 @media (prefers-reduced-motion: reduce) {
   .pop-btn {
+    transition: none;
+  }
+}
+
+/* ── Estilo tipo Gumroad ──────────────────────────────────────── */
+
+/* Tarjeta: línea fina oscura y sombra dura. Al tocarla se "hunde". */
+.brut {
+  border: 1px solid var(--color-plum);
+  box-shadow: var(--shadow-brut);
+}
+.brut-sm {
+  border: 1px solid var(--color-plum);
+  box-shadow: var(--shadow-brut-sm);
+}
+.brut-press {
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.brut-press:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 var(--color-plum);
+}
+@media (hover: hover) {
+  .brut-hover {
+    transition: transform 140ms ease, box-shadow 140ms ease;
+  }
+  .brut-hover:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 var(--color-plum);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brut-press,
+  .brut-hover {
     transition: none;
   }
 }

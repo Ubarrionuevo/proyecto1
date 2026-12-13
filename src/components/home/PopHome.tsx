@@ -24,7 +24,7 @@ export function AnnounceBar() {
   return (
     <Link
       href={href}
-      className="flex min-h-11 items-center justify-center gap-2 bg-lemon px-4 py-2 text-center text-[13px] font-bold text-plum"
+      className="flex min-h-11 items-center justify-center gap-2 border-b border-plum bg-lemon px-4 py-2 text-center text-[13px] font-bold text-plum"
     >
       <span>
         Regalos de {label}
@@ -42,18 +42,15 @@ export function PopHero() {
 
   return (
     <section className="relative overflow-hidden bg-cream px-4 pb-12 pt-8 text-plum">
-      {/* Manchas de color de fondo */}
-      <div aria-hidden className="pointer-events-none absolute -right-24 -top-20 h-64 w-64 rounded-full bg-bubble/45 blur-2xl" />
-      <div aria-hidden className="pointer-events-none absolute -left-28 top-72 h-64 w-64 rounded-full bg-lemon/60 blur-2xl" />
 
       <div className="relative mx-auto max-w-xl">
-        <span className="pop-kicker inline-flex items-center gap-2 rounded-full bg-white/80 px-3.5 py-2 text-plum shadow-sm">
+        <span className="pop-kicker inline-flex items-center gap-2 rounded-full border border-plum bg-white px-3.5 py-2 text-plum">
           <span aria-hidden className="h-2 w-2 rounded-full bg-fuchsia" />
           Regalería en Catamarca
         </span>
 
         <h1 className="pop-display pop-xl mt-5 text-balance">
-          <span className="text-fuchsia">Desayunos y ramos</span> a domicilio en Catamarca
+          <span className="bg-bubble px-1.5 [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">Desayunos y ramos</span> a domicilio en Catamarca
         </h1>
 
         <p className="mt-5 text-lg leading-snug text-plum-soft">
@@ -69,14 +66,14 @@ export function PopHero() {
             <WhatsAppIcon className="h-5 w-5" />
             Quiero enviar un regalo
           </a>
-          <a href="#desayunos" className="pop-btn w-full border-2 border-plum text-plum">
+          <a href="#desayunos" className="pop-btn w-full bg-white text-plum">
             Ver los regalos
             <ArrowIcon className="h-4 w-4 rotate-90" />
           </a>
         </div>
 
         <dl className="mt-8 grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-2xl bg-white/80 px-2 py-3">
+          <div className="rounded-lg border border-plum bg-white px-2 py-3">
             <dt className="sr-only">Calificación en Google</dt>
             <dd className="pop-display flex items-center justify-center gap-1 text-3xl">
               {siteConfig.googleRating}
@@ -84,23 +81,23 @@ export function PopHero() {
             </dd>
             <dd className="mt-1 text-[11px] font-bold uppercase tracking-wide text-plum-soft">en Google</dd>
           </div>
-          <div className="rounded-2xl bg-white/80 px-2 py-3">
+          <div className="rounded-lg border border-plum bg-white px-2 py-3">
             <dt className="sr-only">Opiniones</dt>
             <dd className="pop-display text-3xl">{siteConfig.googleReviews}</dd>
             <dd className="mt-1 text-[11px] font-bold uppercase tracking-wide text-plum-soft">opiniones</dd>
           </div>
-          <div className="rounded-2xl bg-white/80 px-2 py-3">
+          <div className="rounded-lg border border-plum bg-white px-2 py-3">
             <dt className="sr-only">Horario</dt>
-            <dd className="pop-display text-3xl">{hoursShort.replace(' h', '')}</dd>
+            <dd className="pop-display whitespace-nowrap text-[1.6rem] leading-[1.15]">{hoursShort.replace(' h', '')}</dd>
             <dd className="mt-1 text-[11px] font-bold uppercase tracking-wide text-plum-soft">todos los días</dd>
           </div>
         </dl>
 
         <div className="relative mt-9">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-peach">
+          <div className="brut relative aspect-[4/5] overflow-hidden rounded-xl bg-peach">
             <Image src={photo.src} alt={photo.alt} fill preload sizes="(max-width: 640px) 100vw, 576px" className="object-cover" />
           </div>
-          <div className="pop-sticker absolute -right-2 -top-5 h-28 w-28 bg-peach text-plum shadow-lg">
+          <div className="pop-sticker brut-sm absolute -right-2 -top-5 h-28 w-28 bg-lemon text-plum">
             <span className="pop-display text-xl leading-[0.95]">
               Armado
               <br />a mano
@@ -116,7 +113,7 @@ export function PopHero() {
 
 export function PopTicker() {
   return (
-    <div className="overflow-hidden bg-bubble py-3.5 text-plum" aria-label="Lo que hacemos">
+    <div className="overflow-hidden border-y border-plum bg-bubble py-3.5 text-plum" aria-label="Lo que hacemos">
       <Ticker
         direction="left"
         items={['Desayunos sorpresa', 'Ramos de golosinas', 'Foto de la entrega', 'Pedidos por WhatsApp', 'Desde cualquier lugar']}
@@ -183,14 +180,14 @@ export function DesayunosPop() {
         {desayunos.map((product, idx) => {
           const page = productPageById[product.id];
           return (
-            <article key={product.id} className="overflow-hidden rounded-[2rem] bg-white shadow-[0_10px_30px_-12px_rgba(43,21,48,0.25)]">
-              <Link href={page.urlPath} className="relative block aspect-[4/5] bg-peach" aria-label={`Ver ${page.seoName}`}>
+            <article key={product.id} className="brut overflow-hidden rounded-xl bg-white">
+              <Link href={page.urlPath} className="relative block aspect-[4/5] border-b border-plum bg-peach" aria-label={`Ver ${page.seoName}`}>
                 <Media product={product} sizes="(max-width: 640px) 100vw, 576px" />
                 <span aria-hidden className="pop-display absolute bottom-3 left-4 text-[5.5rem] text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.35)]">
                   0{idx + 1}
                 </span>
                 {product.tag && (
-                  <span className="pop-kicker absolute right-4 top-4 rounded-full bg-lemon px-3 py-1.5 text-plum">
+                  <span className="pop-kicker absolute right-4 top-4 rounded-full border border-plum bg-lemon px-3 py-1.5 text-plum">
                     {product.tag}
                   </span>
                 )}
@@ -202,23 +199,21 @@ export function DesayunosPop() {
                 <p className="mt-2 text-base leading-relaxed text-plum-soft">{product.description}</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {desayunoChips.map((chip) => (
-                    <li key={chip} className="rounded-full bg-cream px-3 py-1.5 text-sm font-bold text-plum">
+                    <li key={chip} className="rounded-full border border-plum bg-cream px-3 py-1.5 text-sm font-bold text-plum">
                       {chip}
                     </li>
                   ))}
                 </ul>
-                <div className="mt-5 flex items-center justify-between gap-3 border-t border-plum/10 pt-4">
+                <div className="mt-5 flex items-center justify-between gap-3 border-t border-plum pt-4">
                   <Link href={page.urlPath} className={`${plainLink} text-sm`}>
                     Ver detalle
                   </Link>
                   <a
                     href={getWhatsAppUrl(productTopic(product.name))}
-                    className="inline-flex min-h-12 items-center gap-3 rounded-full bg-fuchsia py-1.5 pl-5 pr-1.5 font-bold text-white"
+                    className="brut-sm brut-press inline-flex min-h-12 items-center gap-2 rounded-lg bg-fuchsia px-5 font-bold text-white"
                   >
                     Lo quiero
-                    <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-fuchsia">
-                      <ArrowIcon className="h-4 w-4" />
-                    </span>
+                    <ArrowIcon className="h-4 w-4" />
                   </a>
                 </div>
               </div>
@@ -246,15 +241,15 @@ export function DesayunosPop() {
 
 function Rail({ items, verb }: { items: Product[]; verb: string }) {
   return (
-    <ul className="mt-8 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:mx-auto sm:max-w-xl">
+    <ul className="mt-8 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-6 pr-6 [scrollbar-width:none] sm:mx-auto sm:max-w-xl">
       {items.map((product) => {
         const page = productPageById[product.id];
         return (
-          <li key={product.id} className="w-[78%] max-w-[340px] shrink-0 snap-start overflow-hidden rounded-[1.75rem] bg-white">
-            <Link href={page.urlPath} className="relative block aspect-[4/5] bg-cream" aria-label={`Ver ${page.seoName}`}>
+          <li key={product.id} className="brut w-[78%] max-w-[340px] shrink-0 snap-start overflow-hidden rounded-xl bg-white">
+            <Link href={page.urlPath} className="relative block aspect-[4/5] border-b border-plum bg-cream" aria-label={`Ver ${page.seoName}`}>
               <Media product={product} sizes="78vw" />
               {product.tag && (
-                <span className="pop-kicker absolute left-3 top-3 rounded-full bg-fuchsia px-3 py-1.5 text-white">
+                <span className="pop-kicker absolute left-3 top-3 rounded-full border border-plum bg-fuchsia px-3 py-1.5 text-white">
                   {product.tag}
                 </span>
               )}
@@ -266,12 +261,10 @@ function Rail({ items, verb }: { items: Product[]; verb: string }) {
               <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-plum-soft">{product.description}</p>
               <a
                 href={getWhatsAppUrl(productTopic(product.name))}
-                className="mt-4 flex min-h-12 items-center justify-between rounded-full bg-plum py-1.5 pl-5 pr-1.5 font-bold text-white"
+                className="brut-sm brut-press mt-4 flex min-h-12 items-center justify-between rounded-lg bg-lemon px-5 font-bold text-plum"
               >
                 {verb}
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-plum">
-                  <ArrowIcon className="h-4 w-4" />
-                </span>
+                <ArrowIcon className="h-4 w-4" />
               </a>
             </div>
           </li>
@@ -283,7 +276,7 @@ function Rail({ items, verb }: { items: Product[]; verb: string }) {
 
 export function RamosPop() {
   return (
-    <section id="ramos" className="scroll-mt-20 bg-lemon py-14">
+    <section id="ramos" className="border-y border-plum scroll-mt-20 bg-lemon py-14">
       <PopHead n="02" kicker="Ramos" title="Ramos de golosinas armados a mano">
         Golosinas, chocolates y peluches. Deslizá para ver todos y conocé los{' '}
         <Link href="/ramos-de-golosinas-catamarca" className={plainLink}>
@@ -298,7 +291,7 @@ export function RamosPop() {
 
 export function CajasPop() {
   return (
-    <section id="cajas" className="scroll-mt-20 bg-peach py-14">
+    <section id="cajas" className="border-y border-plum scroll-mt-20 bg-peach py-14">
       <PopHead n="03" kicker="Cajas" title="Cajas con chocolates y tarjeta">
         Con moño y una tarjeta para tu mensaje.
       </PopHead>
@@ -321,8 +314,8 @@ export function HowPop() {
       <PopHead n="04" kicker="Cómo funciona" title="Pedir es así de fácil" />
       <ol className="mx-auto mt-8 grid max-w-xl gap-3 px-4">
         {pasos.map((paso, idx) => (
-          <li key={paso.t} className="flex items-start gap-4 rounded-3xl bg-white p-5">
-            <span className="pop-display grid h-14 w-14 shrink-0 place-items-center rounded-full bg-bubble text-3xl text-plum">
+          <li key={paso.t} className="brut flex items-start gap-4 rounded-xl bg-white p-5">
+            <span className="pop-display grid h-14 w-14 shrink-0 place-items-center rounded-full border border-plum bg-bubble text-3xl text-plum">
               {idx + 1}
             </span>
             <div>
@@ -340,7 +333,7 @@ export function HowPop() {
 
 export function FarPop() {
   return (
-    <section className="bg-bubble px-4 py-14 text-plum">
+    <section className="border-y border-plum bg-bubble px-4 py-14 text-plum">
       <div className="mx-auto max-w-xl">
         <p className="pop-kicker">05 / A distancia</p>
         <h2 className="pop-display pop-lg mt-2 text-balance">¿Vivís lejos? Lo mandás igual</h2>
@@ -351,13 +344,13 @@ export function FarPop() {
         <ul className="mt-3 flex flex-wrap gap-2">
           {originLinks.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} className="inline-flex min-h-11 items-center rounded-full bg-white/85 px-4 text-sm font-bold">
+              <Link href={link.href} className="brut-press inline-flex min-h-11 items-center rounded-full border border-plum bg-white px-4 text-sm font-bold">
                 {link.label}
               </Link>
             </li>
           ))}
         </ul>
-        <Link href="/enviar-regalo-a-catamarca" className="pop-btn mt-7 w-full bg-plum text-white">
+        <Link href="/enviar-regalo-a-catamarca" className="pop-btn mt-7 w-full bg-white text-plum">
           Enviar un regalo a Catamarca
           <ArrowIcon className="h-4 w-4" />
         </Link>
@@ -378,7 +371,7 @@ export function PhotosPop() {
         {clientPhotos.map((photo, idx) => (
           <li
             key={photo.image}
-            className={`relative aspect-square overflow-hidden rounded-3xl bg-peach ${idx % 3 === 0 ? 'rotate-[-1.5deg]' : idx % 3 === 1 ? 'rotate-[1.5deg]' : ''}`}
+            className={`brut-sm relative aspect-square overflow-hidden rounded-xl bg-peach ${idx % 3 === 0 ? 'rotate-[-1.5deg]' : idx % 3 === 1 ? 'rotate-[1.5deg]' : ''}`}
           >
             <Image src={photo.image} alt={photo.alt} fill sizes="(max-width: 640px) 50vw, 280px" className="object-cover" />
           </li>
@@ -397,7 +390,7 @@ const review = {
 
 export function ReviewPop() {
   return (
-    <section aria-label="Reseña de cliente" className="bg-lemon px-4 py-14 text-plum">
+    <section aria-label="Reseña de cliente" className="border-y border-plum bg-lemon px-4 py-14 text-plum">
       <div className="mx-auto max-w-xl">
         <p className="pop-kicker">Lo que dicen en Google</p>
         <div className="mt-3 flex gap-1" aria-label={`${siteConfig.googleRating} estrellas`}>
@@ -405,7 +398,7 @@ export function ReviewPop() {
             <StarIcon key={i} className="h-6 w-6 text-fuchsia" />
           ))}
         </div>
-        <figure className="mt-5 rounded-[2rem] bg-white p-6">
+        <figure className="brut mt-5 rounded-xl bg-white p-6">
           <blockquote className="text-lg leading-relaxed">“{review.text}”</blockquote>
           <figcaption className="pop-kicker mt-4 text-plum-soft">{review.name}</figcaption>
         </figure>
