@@ -4,7 +4,6 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { siteConfig } from '@/lib/site';
-import { MenuIcon, CloseIcon } from './Icons';
 import GoogleRating from './GoogleRating';
 
 /* Destinos principales: los dos que más venden, más la fecha de temporada
@@ -101,12 +100,11 @@ export default function Navbar() {
               aria-expanded={open}
               className="lg:hidden w-11 h-11 -mr-2 flex items-center justify-center text-ink transition-transform duration-200 active:scale-90"
             >
-              <span className="relative flex items-center justify-center">
-                {open ? (
-                  <CloseIcon className="w-6 h-6 animate-[rise-in_200ms_ease_both]" />
-                ) : (
-                  <MenuIcon className="w-6 h-6 animate-[rise-in_200ms_ease_both]" />
-                )}
+              {/* Tres rayitas que se cruzan en una X al abrir. */}
+              <span className={`burger ${open ? 'is-open' : ''}`} aria-hidden>
+                <span />
+                <span />
+                <span />
               </span>
             </button>
           </div>

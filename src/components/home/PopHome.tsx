@@ -51,7 +51,7 @@ export function PopHero() {
         </p>
         <a
           href="#desayunos"
-          className="brut brut-press mt-7 flex min-h-13 w-full items-center justify-center gap-2 rounded-xl border border-plum bg-fuchsia px-6 py-3.5 text-[17px] font-bold text-white sm:inline-flex sm:w-auto"
+          className="brut brut-press shine relative mt-7 flex min-h-13 overflow-hidden w-full items-center justify-center gap-2 rounded-xl border border-plum bg-fuchsia px-6 py-3.5 text-[17px] font-bold text-white sm:inline-flex sm:w-auto"
         >
           Ver los regalos
           <ArrowIcon className="h-4 w-4 rotate-90" />
@@ -75,7 +75,7 @@ function ProductTile({ product, title, priority = false, wide = false }: { produ
   return (
     <li className={`brut-sm flex overflow-hidden rounded-xl bg-white ${wide ? 'col-span-2 flex-row' : 'flex-col'}`}>
       <Link href={page.urlPath} className={`relative block aspect-square bg-peach ${wide ? 'w-1/2 shrink-0 border-r border-plum' : 'border-b border-plum'}`} aria-label={`Ver ${page.seoName}`}>
-        <Image src={image.src} alt={image.alt} fill sizes="(max-width: 640px) 50vw, 280px" preload={priority} className="object-cover" />
+        <Image src={image.src} alt={image.alt} fill sizes="(max-width: 640px) 50vw, 280px" preload={priority} className="photo-in object-cover" />
         {product.tag && (
           <span className="pop-kicker absolute left-2 top-2 rounded-full border border-plum bg-lemon px-2 py-1 text-[10px] text-plum">
             {product.tag}
@@ -88,10 +88,10 @@ function ProductTile({ product, title, priority = false, wide = false }: { produ
         </h3>
         <a
           href={getWhatsAppUrl(productTopic(product.name))}
-          className="brut-press mt-2.5 flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-plum bg-fuchsia text-sm font-bold text-white"
+          className="brut-press group mt-2.5 flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-plum bg-fuchsia text-sm font-bold text-white"
         >
           Lo quiero
-          <ArrowIcon className="h-3.5 w-3.5" />
+          <ArrowIcon className="h-3.5 w-3.5 transition-transform duration-150 group-active:translate-x-1" />
         </a>
       </div>
     </li>

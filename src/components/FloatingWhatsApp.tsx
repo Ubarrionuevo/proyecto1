@@ -32,7 +32,7 @@ export default function FloatingWhatsApp({ topic = 'un regalo' }: { topic?: stri
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Escribinos por WhatsApp"
-        className="sticker sticker-wa pl-4 pr-4 py-3.5 text-sm touch-target shadow-[0_8px_18px_rgb(36_26_20/0.16)]"
+        className="wa-hello sticker sticker-wa pl-4 pr-4 py-3.5 text-sm touch-target shadow-[0_8px_18px_rgb(36_26_20/0.16)]"
       >
         <WhatsAppIcon className="w-6 h-6 shrink-0" />
         <span className="whitespace-nowrap font-bold">Escribinos</span>
