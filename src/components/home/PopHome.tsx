@@ -20,22 +20,19 @@ const plainLink = 'font-bold text-plum underline decoration-fuchsia decoration-2
 /* ── Barra de temporada ───────────────────────────────────────── */
 
 export function AnnounceBar() {
-  const { enabled, label, href } = siteConfig.seasonalBanner;
+  const { enabled, label } = siteConfig.seasonalBanner;
   if (!enabled) return null;
   const extra = label === 'Navidad' ? ': pedidos hasta el 25/12 a las 20 h' : '';
 
+  /* Aviso de temporada: solo informa, no lleva a ninguna página. */
   return (
-    <Link
-      href={href}
-      className="flex min-h-11 items-center justify-center gap-2 border-b border-plum bg-lemon px-4 py-2 text-center text-[13px] font-bold text-plum"
-    >
+    <p className="flex min-h-11 items-center justify-center gap-2.5 border-b border-plum bg-lemon px-4 py-2 text-center text-[13px] font-bold text-plum">
       <span className="pulse-dot" aria-hidden />
-      <span>
+      <span className="breathe">
         Regalos de {label}
         {extra}
       </span>
-      <ArrowIcon className="nudge-x h-4 w-4 shrink-0" />
-    </Link>
+    </p>
   );
 }
 

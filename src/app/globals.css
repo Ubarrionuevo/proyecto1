@@ -572,7 +572,16 @@ h4,
   0%, 60%, 100% { transform: translateX(0); }
   30% { transform: translateX(4px); }
 }
+.breathe {
+  display: inline-block;
+  animation: breathe 2.4s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
 @media (prefers-reduced-motion: reduce) {
+  .breathe,
   .marquee-photos,
   .pulse-dot::after,
   .nudge-x {
