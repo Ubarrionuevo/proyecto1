@@ -40,8 +40,8 @@ export function AnnounceBar() {
 
 export function PopHero() {
   return (
-    <section className="bg-cream px-5 pb-12 pt-12 text-plum">
-      <div className="mx-auto max-w-xl">
+    <section className="flex min-h-[calc(100svh-11rem)] flex-col justify-center bg-cream px-5 pb-12 pt-10 text-plum sm:min-h-0">
+      <div className="mx-auto w-full max-w-xl">
         <h1 className="pop-display pop-md text-balance">
           <span className="bg-bubble px-1 [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">Desayunos y ramos</span> a
           domicilio en Catamarca
@@ -58,7 +58,6 @@ export function PopHero() {
         </a>
         <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm font-bold">
           <GoogleRating size="lg" className="rounded-full border border-plum bg-white px-3 py-1.5" />
-          <span aria-hidden>·</span>
           <span>Todos los días de {hoursShort}</span>
         </div>
       </div>
