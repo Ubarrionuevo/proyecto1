@@ -16,14 +16,14 @@ import { pageMetadata } from '@/lib/seo';
 import { countryLinks, originLinks, siteConfig } from '@/lib/site';
 
 /* Evergreen: sin año en la URL, el H1 ni el texto, para reutilizarla cada año.
-   Confirmado por el dueño: se toman pedidos hasta el 25 de diciembre y el 24
-   y el 25 se trabaja hasta las 20 h. */
+   Confirmado por el dueño (13/12/2026): se trabaja hasta el 24 de diciembre a
+   las 20 h; el 25 no se toman pedidos ni se entrega. */
 
 export const metadata: Metadata = pageMetadata({
   /* ≤60 caracteres para que Google no corte el título. */
   title: 'Regalos de Navidad a Domicilio en Catamarca | LaPrincesaCta',
   description:
-    'Regalos de Navidad para hombre, mujer y mamá a domicilio en Catamarca: desayunos sorpresa, ramos de golosinas y chocolates. Pedidos hasta el 25/12, con foto de la entrega.',
+    'Regalos de Navidad para hombre, mujer y mamá a domicilio en Catamarca: desayunos sorpresa, ramos de golosinas y chocolates. Pedidos hasta el 24/12, con foto de la entrega.',
   path: '/navidad',
 });
 
@@ -165,9 +165,9 @@ export default function NavidadPage() {
             y del resto nos ocupamos.
           </p>
           <p>
-            Tomamos pedidos hasta el mismo 25 de diciembre: el 24 y el 25 trabajamos hasta las
-            20 h. Son los días con más pedidos, así que escribinos con tiempo y reservá el día y
-            el horario que necesitás.
+            Tomamos pedidos hasta el 24 de diciembre: ese día trabajamos hasta las 20 h y el 25
+            no hacemos entregas. Los últimos días son los de más pedidos, así que escribinos con
+            tiempo y reservá el día y el horario que necesitás.
           </p>
         </div>
 
@@ -228,11 +228,11 @@ export default function NavidadPage() {
         <h2 className="display-md mt-14 text-ink">Fechas clave de diciembre</h2>
         <ul className="mt-4 space-y-2 list-disc pl-5 text-base leading-relaxed text-ink-soft max-w-prose marker:text-berry">
           <li>
-            <strong className="font-bold text-ink">24 y 25 de diciembre:</strong> entregamos hasta
-            las 20 h.
+            <strong className="font-bold text-ink">24 de diciembre:</strong> entregamos hasta las
+            20 h. El 25 no hacemos entregas.
           </li>
           <li>
-            <strong className="font-bold text-ink">Último momento para pedir:</strong> el 25 de
+            <strong className="font-bold text-ink">Último momento para pedir:</strong> el 24 de
             diciembre, hasta las 20 h.
           </li>
           <li>

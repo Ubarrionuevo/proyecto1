@@ -22,7 +22,7 @@ const plainLink = 'font-bold text-plum underline decoration-fuchsia decoration-2
 export function AnnounceBar() {
   const { enabled, label } = siteConfig.seasonalBanner;
   if (!enabled) return null;
-  const extra = label === 'Navidad' ? ': pedidos hasta el 25/12 a las 20 h' : '';
+  const extra = label === 'Navidad' ? ': pedidos hasta el 24/12 a las 20 h' : '';
 
   /* Aviso de temporada: solo informa, no lleva a ninguna página. */
   return (

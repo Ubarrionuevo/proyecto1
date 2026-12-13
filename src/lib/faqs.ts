@@ -225,8 +225,8 @@ export const enviarRegaloFaqs: FaqItem[] = [
 ];
 
 /* FAQ de la landing de Navidad.
-   Confirmado por el dueño: se toman pedidos hasta el 25 de diciembre y el 24
-   y el 25 se trabaja hasta las 20 h. */
+   Confirmado por el dueño (13/12/2026): se trabaja hasta el 24 de diciembre a
+   las 20 h; el 25 no se toman pedidos ni se entrega. */
 export const navidadFaqs: FaqItem[] = [
   {
     q: '¿Qué puedo regalar en Navidad en Catamarca?',
@@ -238,11 +238,11 @@ export const navidadFaqs: FaqItem[] = [
   },
   {
     q: '¿Entregan el 24 y el 25 de diciembre?',
-    a: 'Sí. El 24 y el 25 de diciembre entregamos hasta las 20 h. Son los días con más pedidos: escribinos con tiempo por WhatsApp y reservá el día y el horario.',
+    a: 'El 24 de diciembre sí, hasta las 20 h. El 25 no hacemos entregas. Los últimos días son los de más pedidos: escribinos con tiempo por WhatsApp y reservá el día y el horario.',
   },
   {
     q: '¿Hasta cuándo puedo pedir para Navidad?',
-    a: 'Hasta el mismo 25 de diciembre: ese día trabajamos hasta las 20 h. Igual conviene reservar con tiempo, porque el 24 y el 25 son los días con más pedidos.',
+    a: 'Hasta el 24 de diciembre: ese día trabajamos hasta las 20 h. Igual conviene reservar con tiempo, porque los días antes de Navidad son los de más pedidos.',
   },
   {
     q: '¿Puedo mandarlo desde otro país?',
