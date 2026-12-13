@@ -152,6 +152,17 @@ export const productPages: Record<string, ProductPageData> = {
       'Para quien busca una presentación elegante y un mensaje claro desde antes de abrirla: “Te amo” en letras doradas.',
     occasions: 'Un aniversario, San Valentín o cualquier día en que quieras decirle “te amo”.',
   },
+  'caja-con-ventana-y-ferrero': {
+    product: cajas[3],
+    seoName: seoNameById['caja-ventana-ferrero'],
+    categoryName: 'Regalos',
+    categoryPath: '/regalos-en-catamarca',
+    urlPath: hrefById['caja-ventana-ferrero'],
+    related: relatedIn(cajas, 'caja-ventana-ferrero'),
+    forWhom:
+      'Para quien ama los chocolates: se ve todo lo que trae antes de abrirla, y la tarjeta lleva tus palabras.',
+    occasions: 'Un cumpleaños, un agradecimiento, un aniversario o un mimo sin motivo.',
+  },
 };
 
 /* Ficha de cada producto por id, para enlazar desde home, catálogo y landings. */

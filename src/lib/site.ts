@@ -123,4 +123,5 @@ export const productLinks = [
   { id: 'corazon-transparente', href: '/cajas/corazon-transparente', label: 'Corazón transparente con bombones' },
   { id: 'caja-ventana-corazon', href: '/cajas/caja-ventana-corazon', label: 'Caja de ventana de corazón con chocolates' },
   { id: 'caja-crema-te-amo', href: '/cajas/caja-crema-te-amo', label: 'Caja crema Te amo' },
+  { id: 'caja-ventana-ferrero', href: '/cajas/caja-con-ventana-y-ferrero', label: 'Caja con ventana, Ferrero Rocher y chocolates' },
 ];

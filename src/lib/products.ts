@@ -240,10 +240,23 @@ export const cajas: Product[] = [
     detail:
       'Una presentación elegante para decirlo sin vueltas. Preguntanos por WhatsApp qué trae adentro y cómo la podés armar.',
     images: [
-      { src: '/caja-crema-te-amo-catamarca-2.webp', alt: 'Caja blanca con ventana, Ferrero Rocher y chocolates, moño verde y tarjeta de cumpleaños' },
       {
         src: '/caja-crema-te-amo-catamarca-1.webp',
         alt: 'Caja crema con Te amo en letras doradas y moño blanco, para regalar en Catamarca',
+      },
+    ],
+  },
+  {
+    id: 'caja-ventana-ferrero',
+    name: 'Caja con ventana y Ferrero',
+    price: '',
+    description: 'Una caja blanca con ventana, llena de chocolates, con Ferrero Rocher, moño y tarjeta.',
+    detail:
+      'Se ve todo lo que trae desde afuera: Ferrero Rocher, alfajor, Rocklets y más chocolates, con moño y una tarjeta con tu mensaje. Preguntanos por WhatsApp cómo la podés armar.',
+    images: [
+      {
+        src: '/caja-ventana-ferrero-catamarca-1.webp',
+        alt: 'Caja blanca con ventana, Ferrero Rocher y chocolates, moño verde y tarjeta de cumpleaños, en Catamarca',
       },
     ],
   },

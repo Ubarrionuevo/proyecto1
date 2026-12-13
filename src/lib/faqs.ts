@@ -447,6 +447,10 @@ export const productFaqs: Record<string, FaqItem[]> = {
     '¿Qué trae la caja crema Te amo?',
     'Preguntanos por WhatsApp qué trae adentro y cómo la podés armar. Por fuera es una caja crema con “Te amo” en letras doradas y moño blanco.'
   ),
+  'caja-ventana-ferrero': cajaFaqs(
+    '¿Qué trae la caja con ventana y Ferrero?',
+    'Ferrero Rocher, alfajor, Rocklets y más chocolates, con moño y tarjeta. Por la ventana se ve todo lo que trae. Preguntanos por WhatsApp cómo la podés armar.'
+  ),
 };
 
 /* Las cinco preguntas de las cajas: qué trae (propia de cada una) y cuatro
