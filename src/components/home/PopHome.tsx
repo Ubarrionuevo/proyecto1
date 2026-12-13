@@ -6,6 +6,7 @@ import { cajas, clientPhotos, desayunos, getWhatsAppUrl, productTopic, ramos, ty
 import { productPageById } from '@/lib/product-pages';
 import { fmtHour } from '@/lib/origins';
 import { siteConfig } from '@/lib/site';
+import GoogleRating from '@/components/GoogleRating';
 
 /* Inicio simple y comercial, pensado primero para celular: la gente entra a
    buscar productos, así que aparecen en la primera pantalla. Mantiene el H1,
@@ -51,16 +52,11 @@ export function PopHero() {
         <p className="mt-5 text-[17px] leading-relaxed text-plum-soft">
           Lo armamos, lo llevamos a su puerta y te mandamos la foto de la entrega. También si lo pedís desde lejos.
         </p>
-        <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold">
-          <span className="inline-flex items-center gap-1">
-            <StarIcon className="h-4 w-4 text-[#e9a400]" />
-            {siteConfig.googleRating} en Google
-          </span>
-          <span aria-hidden>·</span>
-          <span>{siteConfig.googleReviews} opiniones</span>
+        <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm font-bold">
+          <GoogleRating size="lg" className="rounded-full border border-plum bg-white px-3 py-1.5" />
           <span aria-hidden>·</span>
           <span>Todos los días de {hoursShort}</span>
-        </p>
+        </div>
       </div>
     </section>
   );

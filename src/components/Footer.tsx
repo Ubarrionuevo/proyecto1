@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { contact } from '@/lib/products';
 import { productLinks, siteConfig } from '@/lib/site';
-import GoogleRating from './GoogleRating';
 
 /* Lista completa de secciones. El pie muestra solo las principales
    (footerHrefs); el catálogo usa la lista entera. */
@@ -100,8 +99,7 @@ export default function Footer() {
         </div>
 
         {/* pb extra en mobile: deja aire para el botón flotante de WhatsApp. */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-plum pb-24 pt-5 sm:pb-5">
-          <GoogleRating size="sm" />
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-24 pt-5 sm:border-t sm:border-plum sm:pb-5">
           <p className="text-[11px] text-ink-soft">© {new Date().getFullYear()} LaPrincesaCta</p>
         </div>
       </div>
