@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import SeasonalLink from '@/components/SeasonalLink';
-import type { CSSProperties } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
@@ -12,7 +11,8 @@ import JsonLd, {
 } from '@/components/JsonLd';
 import Faq from '@/components/Faq';
 import FarAwayLine from '@/components/FarAwayLine';
-import Polaroid from '@/components/ui/Polaroid';
+import Image from 'next/image';
+import StickyOrderBar from '@/components/StickyOrderBar';
 import StickerButton from '@/components/ui/StickerButton';
 import { getWhatsAppUrl, isFeminineProduct, productTopic, type Product } from '@/lib/products';
 import { productFaqs } from '@/lib/faqs';
@@ -35,8 +35,8 @@ export type ProductPageData = {
    breadcrumbs. Los precios solo se muestran si siteConfig.showPrices.
    Sin inventar medidas, sabores ni contenido. */
 export default function ProductDetail({ data }: { data: ProductPageData }) {
-  const { product, seoName, categoryName, categoryPath, urlPath, related, forWhom, occasions } =
-    data;
+  const { product, seoName, categoryName, categoryPath, related, forWhom, occasions } = data;
+  const orderLabel = `Quiero ${isFeminineProduct(product.name) ? 'esta' : 'este'} ${product.name.toLowerCase()}`;
   const crumbs = [
     { name: 'Inicio', path: '/' },
     { name: categoryName, path: categoryPath },
@@ -68,9 +68,9 @@ export default function ProductDetail({ data }: { data: ProductPageData }) {
       <Navbar />
       <Breadcrumbs items={crumbs} />
 
-      <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-14">
+      <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-5 sm:pt-10 pb-14">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <h1 className="display-lg text-ink text-balance max-w-2xl">
+          <h1 className="display-md text-ink text-balance max-w-2xl">
             {seoName} a domicilio en Catamarca
           </h1>
           {siteConfig.showPrices && (
@@ -79,30 +79,31 @@ export default function ProductDetail({ data }: { data: ProductPageData }) {
             </p>
           )}
         </div>
-        {product.tag && <p className="label text-berry mt-3">{product.tag}</p>}
+        {product.tag && <p className="label text-berry mt-2">{product.tag}</p>}
 
-        {/* Galería con las fotos reales del producto */}
-        <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
+        {/* Galería: en el celular es una fila que se desliza con el dedo; desde
+            tablet, una grilla. Fotos reales del producto. */}
+        <ul className="-mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 pr-8 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 lg:grid-cols-4 sm:gap-6 sm:overflow-visible sm:px-0 sm:pr-0">
           {product.images.map((image, i) => (
-            <Polaroid
+            <li
               key={image.src}
-              src={image.src}
-              alt={image.alt}
-              rotate={i % 2 === 0 ? -1.5 : 1.5}
-              priority={i === 0}
-              sizes="(max-width: 640px) 50vw, 360px"
-              className="w-full"
-              imgClassName="aspect-[3/4]"
-            />
+              className="brut-sm relative aspect-[4/5] w-[82%] shrink-0 snap-start overflow-hidden rounded-xl bg-paper-deep sm:w-auto"
+            >
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                preload={i === 0}
+                sizes="(max-width: 640px) 82vw, (max-width: 1024px) 33vw, 280px"
+                className="object-cover"
+              />
+            </li>
           ))}
           {product.video && (
-            <figure
-              className="polaroid w-full"
-              style={{ '--rot': '1.5deg' } as CSSProperties}
-            >
+            <li className="brut-sm relative aspect-[4/5] w-[82%] shrink-0 snap-start overflow-hidden rounded-xl bg-paper-deep sm:w-auto">
               <video
                 src={product.video}
-                className="w-full aspect-[3/4] object-cover"
+                className="h-full w-full object-cover"
                 autoPlay
                 muted
                 loop
@@ -110,12 +111,17 @@ export default function ProductDetail({ data }: { data: ProductPageData }) {
                 preload="none"
                 poster={product.images[0].src}
               />
-            </figure>
+            </li>
           )}
-        </div>
+        </ul>
+        {product.images.length + (product.video ? 1 : 0) > 1 && (
+          <p className="mt-2 text-xs font-bold text-ink-soft sm:hidden">
+            Deslizá para ver más fotos →
+          </p>
+        )}
 
-        <div className="mt-10 grid lg:grid-cols-12 gap-x-8 gap-y-8">
-          <div className="lg:col-span-7">
+        <div className="mt-6 sm:mt-10 grid lg:grid-cols-12 gap-x-8 gap-y-8">
+          <div className="lg:col-span-7 lg:order-1">
             <h2 className="display-md text-ink">Qué incluye</h2>
             <p className="mt-3 text-base leading-relaxed text-ink-soft">
               {product.description}
@@ -129,8 +135,9 @@ export default function ProductDetail({ data }: { data: ProductPageData }) {
             <p className="mt-3 text-base leading-relaxed text-ink-soft">{occasions}</p>
             <FarAwayLine className="mt-8" />
           </div>
-          <div className="lg:col-span-5">
-            <div className="rounded-3xl border border-rule bg-paper-card p-6 sm:p-8 lg:sticky lg:top-28">
+          {/* El pedido va antes del texto en el celular (order) y a la derecha en escritorio. */}
+          <div id="pedir" className="lg:col-span-5 lg:order-2 order-first">
+            <div className="brut rounded-xl bg-paper-card p-5 sm:p-8 lg:sticky lg:top-28">
               {siteConfig.showPrices && (
                 <>
                   <p className="font-display text-3xl font-semibold text-berry leading-none">
@@ -143,9 +150,9 @@ export default function ProductDetail({ data }: { data: ProductPageData }) {
                 href={getWhatsAppUrl(productTopic(product.name))}
                 size="lg"
                 wrap
-                className="mt-5 w-full"
+                className={`${siteConfig.showPrices ? 'mt-5' : ''} w-full`}
               >
-                Quiero {isFeminineProduct(product.name) ? 'esta' : 'este'} {product.name.toLowerCase()}
+                {orderLabel}
               </StickerButton>
               <p className="mt-4 text-[13px] leading-relaxed text-ink-soft">
                 {!siteConfig.showPrices && 'Consultá el precio por WhatsApp. '}
@@ -162,7 +169,7 @@ export default function ProductDetail({ data }: { data: ProductPageData }) {
             <Link
               key={item.href}
               href={item.href}
-              className="group rounded-3xl border border-rule bg-paper-card p-6"
+              className="group brut-sm brut-press rounded-xl bg-paper-card p-5"
             >
               <span className="font-display text-xl font-semibold text-ink flex items-center gap-2">
                 {item.name}
@@ -199,7 +206,11 @@ export default function ProductDetail({ data }: { data: ProductPageData }) {
       )}
 
       <Footer />
-      <FloatingWhatsApp topic={productTopic(product.name)} />
+      {/* Celular: barra fija para pedir. Desde tablet: el botón flotante de siempre. */}
+      <StickyOrderBar href={getWhatsAppUrl(productTopic(product.name))} label={orderLabel} />
+      <div className="hidden sm:block">
+        <FloatingWhatsApp topic={productTopic(product.name)} />
+      </div>
     </main>
   );
 }
