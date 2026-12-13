@@ -110,14 +110,26 @@ function Shelf({ id, title, intro, children }: { id: string; title: string; intr
   );
 }
 
-/* Orden de los ramos en el inicio: alterna colores oscuros y claros de a pares,
-   con el de temporada primero. Los que no estén en la lista van al final. */
-const ramosFirst = ['ramo-egresados', 'ramo-comun', 'ramo-peluche', 'ramo-chocolates', 'ramo-futbolero', 'ramo-oso'];
-const ramosOrder = [...ramos].sort((a, b) => {
-  const ia = ramosFirst.indexOf(a.id);
-  const ib = ramosFirst.indexOf(b.id);
-  return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+/* Ramos del inicio: 6 tarjetas, de a pares, alternando colores oscuros y
+   claros, con el de temporada primero. Futbolero y Con Oso no van acá (sin
+   fotos nuevas): siguen en su ficha, el catálogo y la página de ramos. Las dos
+   últimas son variantes de papel del Ramo Común y llevan a su ficha. */
+const ramoById = Object.fromEntries(ramos.map((r) => [r.id, r]));
+const comun = ramoById['ramo-comun'];
+const variante = (name: string, src: string, alt: string): Product => ({
+  ...comun,
+  name,
+  tag: undefined,
+  images: [{ src, alt }],
 });
+const ramosOrder: Product[] = [
+  ramoById['ramo-egresados'],
+  comun,
+  ramoById['ramo-peluche'],
+  ramoById['ramo-chocolates'],
+  variante('Ramo transparente celeste', '/ramo-comun-golosinas-catamarca-10.webp', 'Ramo de golosinas en papel celeste transparente con tarjeta'),
+  variante('Ramo transparente rosa', '/ramo-comun-golosinas-catamarca-8.webp', 'Ramo de golosinas en papel rosa transparente con tarjeta'),
+].filter(Boolean);
 
 export function Vitrina() {
   return (
@@ -159,7 +171,7 @@ export function Vitrina() {
           }
         >
           {ramosOrder.map((p) => (
-            <ProductTile key={p.id} product={p} title={p.name} />
+            <ProductTile key={p.name} product={p} title={p.name} />
           ))}
         </Shelf>
 
