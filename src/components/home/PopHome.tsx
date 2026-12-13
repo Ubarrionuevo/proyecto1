@@ -49,6 +49,13 @@ export function PopHero() {
         <p className="mt-5 text-[17px] leading-relaxed text-plum-soft">
           Lo armamos, lo llevamos a su puerta y te mandamos la foto de la entrega. También si lo pedís desde lejos.
         </p>
+        <a
+          href="#desayunos"
+          className="brut brut-press mt-7 flex min-h-13 w-full items-center justify-center gap-2 rounded-xl border border-plum bg-fuchsia px-6 py-3.5 text-[17px] font-bold text-white sm:inline-flex sm:w-auto"
+        >
+          Ver los regalos
+          <ArrowIcon className="h-4 w-4 rotate-90" />
+        </a>
         <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm font-bold">
           <GoogleRating size="lg" className="rounded-full border border-plum bg-white px-3 py-1.5" />
           <span aria-hidden>·</span>
