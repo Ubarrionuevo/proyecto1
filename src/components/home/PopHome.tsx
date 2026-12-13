@@ -69,12 +69,12 @@ export function PopHero() {
 
 /* Tarjeta chica, de a dos por fila: foto, nombre y botón. Toda la foto y el
    nombre llevan a la ficha; el botón abre WhatsApp con el producto. */
-function ProductTile({ product, title, priority = false }: { product: Product; title: string; priority?: boolean }) {
+function ProductTile({ product, title, priority = false, wide = false }: { product: Product; title: string; priority?: boolean; wide?: boolean }) {
   const page = productPageById[product.id];
   const image = product.images[0];
   return (
-    <li className="brut-sm flex flex-col overflow-hidden rounded-xl bg-white">
-      <Link href={page.urlPath} className="relative block aspect-square border-b border-plum bg-peach" aria-label={`Ver ${page.seoName}`}>
+    <li className={`brut-sm flex overflow-hidden rounded-xl bg-white ${wide ? 'col-span-2 flex-row' : 'flex-col'}`}>
+      <Link href={page.urlPath} className={`relative block aspect-square bg-peach ${wide ? 'w-1/2 shrink-0 border-r border-plum' : 'border-b border-plum'}`} aria-label={`Ver ${page.seoName}`}>
         <Image src={image.src} alt={image.alt} fill sizes="(max-width: 640px) 50vw, 280px" preload={priority} className="object-cover" />
         {product.tag && (
           <span className="pop-kicker absolute left-2 top-2 rounded-full border border-plum bg-lemon px-2 py-1 text-[10px] text-plum">
@@ -82,8 +82,8 @@ function ProductTile({ product, title, priority = false }: { product: Product; t
           </span>
         )}
       </Link>
-      <div className="flex flex-1 flex-col p-2.5">
-        <h3 className="flex-1 text-[15px] font-bold leading-tight text-plum">
+      <div className={`flex flex-1 flex-col p-2.5 ${wide ? 'justify-center' : ''}`}>
+        <h3 className={`text-[15px] font-bold leading-tight text-plum ${wide ? '' : 'flex-1'}`}>
           <Link href={page.urlPath}>{title}</Link>
         </h3>
         <a
@@ -109,6 +109,15 @@ function Shelf({ id, title, intro, children }: { id: string; title: string; intr
     </section>
   );
 }
+
+/* Orden de los ramos en el inicio: alterna colores oscuros y claros de a pares,
+   con el de temporada primero. Los que no estén en la lista van al final. */
+const ramosFirst = ['ramo-egresados', 'ramo-comun', 'ramo-peluche', 'ramo-chocolates', 'ramo-futbolero', 'ramo-oso'];
+const ramosOrder = [...ramos].sort((a, b) => {
+  const ia = ramosFirst.indexOf(a.id);
+  const ib = ramosFirst.indexOf(b.id);
+  return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+});
 
 export function Vitrina() {
   return (
@@ -149,14 +158,14 @@ export function Vitrina() {
             </>
           }
         >
-          {ramos.map((p) => (
+          {ramosOrder.map((p) => (
             <ProductTile key={p.id} product={p} title={p.name} />
           ))}
         </Shelf>
 
         <Shelf id="cajas" title="Cajas con chocolates" intro="Con moño y una tarjeta para tu mensaje.">
-          {cajas.map((p) => (
-            <ProductTile key={p.id} product={p} title={p.name} />
+          {cajas.map((p, i) => (
+            <ProductTile key={p.id} product={p} title={p.name} wide={cajas.length % 2 === 1 && i === cajas.length - 1} />
           ))}
         </Shelf>
 

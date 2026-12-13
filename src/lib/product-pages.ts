@@ -104,6 +104,18 @@ export const productPages: Record<string, ProductPageData> = {
     occasions:
       'Un cumpleaños, un saludo de felicidades o un mimo sin motivo. Va solo o sumado a un desayuno.',
   },
+  'ramo-para-egresados': {
+    product: ramos[5],
+    seoName: seoNameById['ramo-egresados'],
+    categoryName: 'Ramos de golosinas',
+    categoryPath: '/ramos-de-golosinas-catamarca',
+    urlPath: hrefById['ramo-egresados'],
+    related: relatedIn(ramos, 'ramo-egresados'),
+    forWhom:
+      'Para el egresado o la egresada del secundario, del terciario o de la facu: golosinas para festejar y una tarjeta que dice lo que ya sabés, que lo logró.',
+    occasions:
+      'El acto de colación, la entrega de diplomas, el último día de clases o la cena de egresados. También para mandárselo desde lejos si no llegás al acto.',
+  },
   /* Cajas: no tienen landing propia, así que la categoría es la página de regalos. */
   'corazon-transparente': {
     product: cajas[0],

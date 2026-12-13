@@ -98,30 +98,13 @@ export const ramos: Product[] = [
     detail:
       'Golosinas de todo tipo armadas en forma de ramo y envueltas para regalar. Es el que más enviamos a las familias.',
     images: [
-      {
-        src: '/ramo-comun-golosinas-catamarca-4.webp',
-        alt: 'Ramo común de golosinas envuelto en papel rosa, listo para regalar en Catamarca',
-      },
-      {
-        src: '/ramo-comun-golosinas-catamarca-1.webp',
-        alt: 'Ramo común de golosinas armado y envuelto para regalar',
-      },
-      {
-        src: '/ramo-comun-golosinas-catamarca-5.webp',
-        alt: 'Ramo de golosinas de cumpleaños envuelto en celeste, con tarjeta de saludo',
-      },
-      {
-        src: '/ramo-comun-golosinas-catamarca-2.webp',
-        alt: 'Detalle del armado del ramo común de golosinas',
-      },
-      {
-        src: '/ramo-comun-golosinas-catamarca-6.webp',
-        alt: 'Ramo de golosinas grande con tarjeta de Feliz Día, envuelto para regalar',
-      },
-      {
-        src: '/ramo-comun-golosinas-catamarca-3.webp',
-        alt: 'Ramo común de golosinas con moño, listo para entregar',
-      },
+      { src: '/ramo-comun-golosinas-catamarca-7.webp', alt: 'Ramo común de golosinas en papel rosa con corazones blancos, para regalar en Catamarca' },
+      { src: '/ramo-comun-golosinas-catamarca-8.webp', alt: 'Ramo de golosinas en papel rosa transparente con tarjeta de amor' },
+      { src: '/ramo-comun-golosinas-catamarca-9.webp', alt: 'Ramo de golosinas en papel amarillo transparente con moño rojo' },
+      { src: '/ramo-comun-golosinas-catamarca-10.webp', alt: 'Ramo de golosinas en papel celeste transparente con tarjeta Te extraño mucho' },
+      { src: '/ramo-comun-golosinas-catamarca-11.webp', alt: 'Ramo de golosinas con tarjeta de Feliz Cumpleaños, envuelto en papel transparente' },
+      { src: '/ramo-comun-golosinas-catamarca-4.webp', alt: 'Ramo común de golosinas envuelto en papel rosa, listo para regalar en Catamarca' },
+      { src: '/ramo-comun-golosinas-catamarca-5.webp', alt: 'Ramo de golosinas de cumpleaños envuelto en celeste, con tarjeta de saludo' },
     ],
     tag: 'Más vendido',
   },
@@ -151,14 +134,8 @@ export const ramos: Product[] = [
     detail:
       'Todo chocolate, con envuelto fino y un moño que no se deshace en el camino. Se ve premium incluso sin decir el precio.',
     images: [
-      {
-        src: '/ramo-chocolates-catamarca-1.webp',
-        alt: 'Ramo de chocolates con envuelto fino y moño',
-      },
-      {
-        src: '/ramo-chocolates-catamarca-2.webp',
-        alt: 'Detalle del moño del ramo de chocolates',
-      },
+      { src: '/ramo-chocolates-catamarca-3.webp', alt: 'Ramo de chocolates Bon o Bon, Tita y Chocotorta en papel fucsia, para regalar en Catamarca' },
+      { src: '/ramo-chocolates-catamarca-4.webp', alt: 'Ramo de chocolates en papel verde agua con tarjeta de cumpleaños' },
     ],
     video: '/video-ramo-chocolates-catamarca.mp4',
     videoMeta: { uploadDate: '2026-10-08', duration: 'PT3.5S' },
@@ -192,11 +169,32 @@ export const ramos: Product[] = [
     detail:
       'Bombones, alfajores y chocolates rodeando el peluche, envueltos para regalar. El de la foto lleva un conejito: preguntanos por WhatsApp qué otros peluches hay. Si lo querés con oso, es el Ramo con Oso.',
     images: [
+      { src: '/ramo-de-peluche-golosinas-catamarca-2.webp', alt: 'Ramo de peluche con conejito y golosinas en papel amarillo, con tarjeta Te amo' },
       {
         src: '/ramo-de-peluche-golosinas-catamarca-1.webp',
         alt: 'Ramo de peluche con conejito y golosinas envuelto en celeste, entregado en Catamarca',
       },
     ],
+  },
+  {
+    id: 'ramo-egresados',
+    name: 'Ramo para Egresados',
+    price: '',
+    /* Contenido según las fotos: golosinas, tarjeta de egresado/a y, en el cono,
+       un peluche con birrete. */
+    description: 'Golosinas armadas en ramo con la tarjeta “Felicidades Egresado/a”, o en cono con peluche y birrete.',
+    detail:
+      'Dos presentaciones: el ramo envuelto con la tarjeta de egresado o egresada, o el cono “¡Lo lograste!” con un peluche con birrete. Contanos el nombre y te lo dejamos listo para el acto.',
+    images: [
+      { src: '/ramo-egresados-catamarca-1.webp', alt: 'Ramo para egresados con golosinas, papel negro y tarjeta Felicidades Egresado 2026' },
+      { src: '/ramo-egresados-catamarca-2.webp', alt: 'Ramo para egresada con golosinas y tarjeta Felicidades Egresada 2026' },
+      { src: '/ramo-egresados-catamarca-3.webp', alt: 'Ramo para egresado en papel celeste con tarjeta Felicidades Egresado 2026' },
+      { src: '/ramo-egresados-catamarca-4.webp', alt: 'Cono de golosinas Lo lograste con peluche rosa con birrete, para egresados' },
+      { src: '/ramo-egresados-catamarca-5.webp', alt: 'Cono negro con estrellas doradas, golosinas y peluche con birrete para egresados' },
+      { src: '/ramo-egresados-catamarca-6.webp', alt: 'Cono de golosinas Lo lograste con osito con birrete' },
+      { src: '/ramo-egresados-catamarca-7.webp', alt: 'Cono de golosinas Lo lograste con globo dorado y flores' },
+    ],
+    tag: 'Temporada',
   },
 ];
 
@@ -231,6 +229,7 @@ export const cajas: Product[] = [
         src: '/caja-ventana-corazon-chocolates-catamarca-1.webp',
         alt: 'Caja con ventana de corazón llena de chocolates, con moño rojo y tarjeta',
       },
+      { src: '/caja-ventana-corazon-chocolates-catamarca-2.webp', alt: 'Caja con ventana de corazón y corazones rosas, con moño rosa y chocolates' },
     ],
   },
   {
