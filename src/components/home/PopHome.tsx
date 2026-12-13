@@ -28,11 +28,12 @@ export function AnnounceBar() {
       href={href}
       className="flex min-h-11 items-center justify-center gap-2 border-b border-plum bg-lemon px-4 py-2 text-center text-[13px] font-bold text-plum"
     >
+      <span className="pulse-dot" aria-hidden />
       <span>
         Regalos de {label}
         {extra}
       </span>
-      <ArrowIcon className="h-4 w-4 shrink-0" />
+      <ArrowIcon className="nudge-x h-4 w-4 shrink-0" />
     </Link>
   );
 }
@@ -41,16 +42,16 @@ export function AnnounceBar() {
 
 export function PopHero() {
   return (
-    <section className="bg-cream px-4 pb-6 pt-6 text-plum">
+    <section className="bg-cream px-5 pb-12 pt-12 text-plum">
       <div className="mx-auto max-w-xl">
         <h1 className="pop-display pop-md text-balance">
           <span className="bg-bubble px-1 [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">Desayunos y ramos</span> a
           domicilio en Catamarca
         </h1>
-        <p className="mt-3 text-base leading-snug text-plum-soft">
+        <p className="mt-5 text-[17px] leading-relaxed text-plum-soft">
           Lo armamos, lo llevamos a su puerta y te mandamos la foto de la entrega. También si lo pedís desde lejos.
         </p>
-        <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold">
+        <p className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold">
           <span className="inline-flex items-center gap-1">
             <StarIcon className="h-4 w-4 text-[#e9a400]" />
             {siteConfig.googleRating} en Google
@@ -66,12 +67,6 @@ export function PopHero() {
 }
 
 /* ── Vidriera ─────────────────────────────────────────────────── */
-
-const shelves = [
-  { id: 'desayunos', label: 'Desayunos' },
-  { id: 'ramos', label: 'Ramos' },
-  { id: 'cajas', label: 'Cajas' },
-];
 
 /* Tarjeta chica, de a dos por fila: foto, nombre y botón. Toda la foto y el
    nombre llevan a la ficha; el botón abre WhatsApp con el producto. */
@@ -106,7 +101,7 @@ function ProductTile({ product, title, priority = false }: { product: Product; t
 
 function Shelf({ id, title, intro, children }: { id: string; title: string; intro: ReactNode; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-32 pt-7">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 pt-8">
       <h2 id={`${id}-title`} className="pop-display text-[1.75rem] text-plum">
         {title}
       </h2>
@@ -117,35 +112,8 @@ function Shelf({ id, title, intro, children }: { id: string; title: string; intr
 }
 
 export function Vitrina() {
-  const { enabled, label, href } = siteConfig.seasonalBanner;
-
   return (
-    <div className="bg-cream pb-10">
-      {/* Atajos a cada estante: quedan pegados arriba mientras se baja. */}
-      <nav aria-label="Productos" className="sticky top-16 z-30 border-y border-plum bg-cream/95 backdrop-blur sm:top-20">
-        <ul className="mx-auto flex max-w-xl gap-2 overflow-x-auto px-4 py-2.5 [scrollbar-width:none]">
-          {shelves.map((s) => (
-            <li key={s.id}>
-              <a href={`#${s.id}`} className="brut-press inline-flex min-h-10 items-center rounded-full border border-plum bg-white px-4 text-sm font-bold text-plum">
-                {s.label}
-              </a>
-            </li>
-          ))}
-          {enabled && (
-            <li>
-              <Link href={href} className="brut-press inline-flex min-h-10 items-center rounded-full border border-plum bg-lemon px-4 text-sm font-bold text-plum">
-                {label}
-              </Link>
-            </li>
-          )}
-          <li>
-            <Link href="/catalogo" className="brut-press inline-flex min-h-10 items-center rounded-full border border-plum bg-white px-4 text-sm font-bold text-plum">
-              Ver todo
-            </Link>
-          </li>
-        </ul>
-      </nav>
-
+    <div className="border-t border-plum bg-cream pb-10">
       <div className="mx-auto max-w-xl px-4">
         <Shelf
           id="desayunos"
@@ -252,13 +220,21 @@ export function PhotosPop() {
         </h2>
         <p className="mt-1.5 text-sm text-plum-soft">Sin retoques: personas de Catamarca que recibieron una sorpresa.</p>
       </div>
-      <ul className="mt-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 pr-6 [scrollbar-width:none] sm:mx-auto sm:max-w-xl">
-        {clientPhotos.map((photo) => (
-          <li key={photo.image} className="brut-sm relative aspect-square w-[44%] max-w-[220px] shrink-0 snap-start overflow-hidden rounded-xl bg-peach">
-            <Image src={photo.image} alt={photo.alt} fill sizes="44vw" className="object-cover" />
-          </li>
-        ))}
-      </ul>
+      {/* Carrusel que pasa solo; la lista va dos veces para que el giro no corte.
+          Se frena al tocarlo y queda quieto si el sistema pide menos movimiento. */}
+      <div className="mt-4 overflow-hidden pb-2">
+        <ul className="marquee-photos" style={{ animationDuration: `${clientPhotos.length * 3.5}s` }}>
+          {[...clientPhotos, ...clientPhotos].map((photo, i) => (
+            <li
+              key={`${photo.image}-${i}`}
+              aria-hidden={i >= clientPhotos.length || undefined}
+              className="brut-sm relative mr-3 aspect-square w-[44vw] max-w-[220px] shrink-0 overflow-hidden rounded-xl bg-peach"
+            >
+              <Image src={photo.image} alt={i >= clientPhotos.length ? '' : photo.alt} fill sizes="(max-width: 640px) 44vw, 220px" className="object-cover" />
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

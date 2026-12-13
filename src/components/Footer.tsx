@@ -45,7 +45,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-plum bg-paper-deep text-ink">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid gap-8 py-10 sm:grid-cols-3">
+        <div className="grid gap-6 py-8 sm:grid-cols-3 sm:gap-8 sm:py-10">
           <div>
             <p className="pop-display text-3xl text-ink [font-variation-settings:'wdth'_75,'opsz'_96] tracking-[-0.01em]">
               LaPrincesa<span className="text-berry-deep">Cta</span>
@@ -73,30 +73,29 @@ export default function Footer() {
             )}
           </div>
 
-          <div>
-            <span className="label">Secciones</span>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-1">
-              {footerLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className={linkClass}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <span className="label">Productos</span>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-1">
-              {productLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className={linkClass}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          {/* Secciones y productos plegados: el pie queda corto, pero los enlaces
+              siguen en el HTML para Google. */}
+          <div className="divide-y divide-plum border-y border-plum sm:col-span-2 sm:grid sm:grid-cols-2 sm:divide-y-0 sm:border-0">
+            {[
+              { title: 'Secciones', links: footerLinks },
+              { title: 'Productos', links: productLinks },
+            ].map((group) => (
+              <details key={group.title} className="group">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between font-bold [&::-webkit-details-marker]:hidden">
+                  {group.title}
+                  <span aria-hidden className="text-xl leading-none transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <ul className="grid grid-cols-2 gap-x-4 gap-y-2 pb-4 text-sm sm:grid-cols-1">
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className={linkClass}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
           </div>
         </div>
 

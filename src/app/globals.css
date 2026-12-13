@@ -532,3 +532,50 @@ h4,
     transition: none;
   }
 }
+
+/* Carrusel de entregas: pasa solo y se frena al tocarlo */
+.marquee-photos {
+  display: flex;
+  width: max-content;
+  animation: drift-left 40s linear infinite;
+}
+.marquee-photos:hover,
+.marquee-photos:active {
+  animation-play-state: paused;
+}
+
+/* Aviso de temporada: punto que late y flecha que empuja, suave */
+.pulse-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: #c8102e;
+}
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+.nudge-x {
+  animation: nudge-x 1.8s ease-in-out infinite;
+}
+@keyframes nudge-x {
+  0%, 60%, 100% { transform: translateX(0); }
+  30% { transform: translateX(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-photos,
+  .pulse-dot::after,
+  .nudge-x {
+    animation: none;
+  }
+}
