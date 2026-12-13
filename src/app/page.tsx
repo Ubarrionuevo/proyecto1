@@ -1,19 +1,6 @@
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
-import {
-  AnnounceBar,
-  CajasPop,
-  DesayunosPop,
-  FarPop,
-  HowPop,
-  PhotosPop,
-  PopHero,
-  PopTicker,
-  RamosPop,
-  ReviewPop,
-} from '@/components/home/PopHome';
-import QuickFacts from '@/components/QuickFacts';
-import SeasonalBanner from '@/components/SeasonalBanner';
+import { AnnounceBar, HowPop, PhotosPop, PopHero, ReviewPop, Vitrina } from '@/components/home/PopHome';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import Faq from '@/components/Faq';
@@ -28,18 +15,12 @@ export default function Home() {
       <JsonLd data={[websiteJsonLd(), localBusinessJsonLd(), faqJsonLd(homeFaqs)]} />
       <AnnounceBar />
       <Navbar />
+      {/* Simple y comercial: portada corta y los productos en la primera pantalla. */}
       <PopHero />
-      <PopTicker />
-      {/* Enlace de temporada con texto descriptivo, además de la barra de arriba. */}
-      <SeasonalBanner />
-
-      <DesayunosPop />
-      <RamosPop />
-      <CajasPop />
+      <Vitrina />
       <HowPop />
-      <FarPop />
-      <PhotosPop />
       <ReviewPop />
+      <PhotosPop />
 
       <section className="border-t border-rule py-8 sm:py-10">
         <div className="max-w-3xl mx-auto px-5 sm:px-8">
@@ -83,7 +64,6 @@ export default function Home() {
         </div>
       </section>
 
-      <QuickFacts />
 
       <Faq items={homeFaqs} title="Preguntas sobre cómo pedir." />
       <Footer />
