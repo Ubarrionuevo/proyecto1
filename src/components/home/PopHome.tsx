@@ -40,7 +40,7 @@ export function AnnounceBar() {
 
 export function PopHero() {
   return (
-    <section className="flex min-h-[calc(100svh-11rem)] flex-col justify-center bg-cream px-5 pb-12 pt-10 text-plum sm:min-h-0">
+    <section className="flex min-h-[calc(var(--vh0,100svh)-11rem)] flex-col justify-center bg-cream px-5 pb-12 pt-10 text-plum sm:min-h-0">
       <div className="mx-auto w-full max-w-xl">
         <h1 className="pop-display pop-md text-balance">
           <span className="bg-bubble px-1 [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">Desayunos y ramos</span> a

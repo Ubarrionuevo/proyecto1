@@ -88,6 +88,16 @@ export default function RootLayout({
     >
       <head>
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+        {/* Alto de pantalla medido una sola vez (y de nuevo solo si cambia el
+            ancho, al girar el celular). Algunos navegadores de iPhone achican y
+            agrandan la página al esconder sus barras mientras se scrollea, y
+            con 100svh la portada se estiraba y saltaba. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var d=document.documentElement,w=0;function s(){if(innerWidth===w)return;w=innerWidth;d.style.setProperty('--vh0',innerHeight+'px')}s();addEventListener('resize',s)})()",
+          }}
+        />
       </head>
       <body className="font-body antialiased">
         <Analytics />
