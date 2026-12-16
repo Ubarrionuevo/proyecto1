@@ -677,3 +677,8 @@ h4,
   0%, 100% { opacity: 1; }
   50% { opacity: .35; }
 }
+
+/* ── Reseñas: barrita del tiempo de lectura ───────────────────── */
+.review-timer { width: 0; animation-name: review-timer; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes review-timer { to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .review-timer { display: none; } }
