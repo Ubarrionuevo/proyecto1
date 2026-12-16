@@ -246,17 +246,37 @@ export function PhotosPop() {
   );
 }
 
-/* ── Reseña real (texto textual de Google: no editar) ─────────── */
+/* ── Reseñas reales (texto textual de Google, todas de 5 estrellas: no
+   editar). La primera es la de siempre; las otras las pasó el dueño el
+   16/12/2026 desde Google Maps. ─────────────────────────────────── */
 
-const review = {
-  name: 'Brisa Magali Soria',
-  text: 'Les compro desayunos desde la provincia de Santa Cruz, para que se los entreguen a mi papá y mamá que viven en Catamarca. Siempre puntual, todo fresco, abundante, con detalles delicados que hacen que además de rico se vea lindo, me responden los mensajes rápido y me mantienen al tanto de la entrega. Super confiables!!',
-};
+const reviewList = [
+  {
+    name: 'Brisa Magali Soria',
+    text: 'Les compro desayunos desde la provincia de Santa Cruz, para que se los entreguen a mi papá y mamá que viven en Catamarca. Siempre puntual, todo fresco, abundante, con detalles delicados que hacen que además de rico se vea lindo, me responden los mensajes rápido y me mantienen al tanto de la entrega. Super confiables!!',
+  },
+  {
+    name: 'Melisa Rios',
+    text: 'En el dia de hoy buscaba un desayuno para el día. Contacte a otros pero me decían que el pedido tenia que ser anticipación y lo entendi pero sin embargo Roxana cuando me comunique con ella me dio la posibilidad de que fuera merienda y lo logró!!. Desde bs as contrate su servicios a la distancia y siempre estuvo muy atenta y predispuesta, destaco mucho su hospitaliridad y lo amorosa que fue🙌🏽🙏🏽. Finalmente se entregó el regalito de cumpleaños que queríamos enviar desde acá. Muchas gracias Roxana!! Sin dudas lo recomiendo y la volvería a elegir. Quedamos fascinados con la merienda🥰',
+  },
+  {
+    name: 'Lucila Raimondi',
+    text: 'Excelente trato y disponibilidad para cualquier duda o consulta sobre los productos que venden. Lo super recomiendo, también para los que están viviendo en el exterior como en mi situación, pueden confiar porque cumplen con todo lo que ofrecieron.',
+  },
+  {
+    name: 'Raquel Lazarte',
+    text: 'Excelente atención y predisposición,a pesar de hacer el pedido a la noche tarde lo entregó en el horario acordado y sin importar la lluvia tampoco!! Unos genios!!!',
+  },
+  {
+    name: 'mar Par',
+    text: 'Hola vivo en Mendoza y mi nieta en Catamarca la atención que me brindo Roxana  excelente . El regalo quedó hermoso . Muchas gracias .',
+  },
+];
 
 export function ReviewPop() {
   return (
-    <section aria-label="Reseña de cliente" className="border-y border-plum bg-lemon px-4 py-9 text-plum">
-      <div className="mx-auto max-w-xl">
+    <section aria-label="Reseñas de clientes" className="border-y border-plum bg-lemon py-9 text-plum">
+      <div className="mx-auto max-w-xl px-4">
         <div className="flex items-center gap-2">
           <span className="flex gap-0.5" aria-label={`${siteConfig.googleRating} estrellas`}>
             {[0, 1, 2, 3, 4].map((i) => (
@@ -265,10 +285,25 @@ export function ReviewPop() {
           </span>
           <span className="pop-kicker">en Google</span>
         </div>
-        <figure className="brut mt-4 rounded-xl bg-white p-5">
-          <blockquote className="text-base leading-relaxed">“{review.text}”</blockquote>
-          <figcaption className="pop-kicker mt-3 text-plum-soft">{review.name}</figcaption>
-        </figure>
+      </div>
+      {/* Fila que se desliza con el dedo; cada tarjeta deja ver la siguiente. */}
+      <ul className="mx-auto mt-4 flex max-w-xl snap-x snap-mandatory items-start gap-3 overflow-x-auto scroll-px-4 px-4 pb-3 pr-6 [scrollbar-width:none]">
+        {reviewList.map((r) => (
+          <li key={r.name} className="w-[86%] shrink-0 snap-start sm:w-[80%]">
+            <figure className="brut rounded-xl bg-white p-5">
+              <span className="flex gap-0.5" aria-label="5 estrellas">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <StarIcon key={i} className="h-4 w-4 text-fuchsia" />
+                ))}
+              </span>
+              <blockquote className="mt-2 text-base leading-relaxed">“{r.text}”</blockquote>
+              <figcaption className="pop-kicker mt-3 text-plum-soft">{r.name}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <div className="mx-auto max-w-xl px-4">
+        <p className="text-xs font-bold text-plum-soft">Deslizá para leer más →</p>
         {siteConfig.googleMapsUrl && (
           <a
             href={siteConfig.googleMapsUrl}
