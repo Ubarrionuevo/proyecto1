@@ -110,9 +110,11 @@ function Shelf({ id, title, intro, children }: { id: string; title: string; intr
   );
 }
 
-/* Ramos del inicio: los mismos y en el mismo orden que el catálogo (los
-   nuevos primero; futbolero y ramo con oso al final). Si quedan impares, el
-   último ocupa todo el ancho para que la grilla no quede con un hueco. */
+/* Ramos del inicio: el mismo orden que el catálogo, sin el futbolero ni el
+   ramo con oso (pedido del dueño, 16/12/2026; siguen en su ficha, la página de
+   ramos y el catálogo). Si quedan impares, el último ocupa todo el ancho. */
+const ramosInicio = ramos.filter((r) => r.id !== 'ramo-futbolero' && r.id !== 'ramo-oso');
+
 export function Vitrina() {
   return (
     <div className="border-t border-plum bg-cream pb-10">
@@ -152,8 +154,8 @@ export function Vitrina() {
             </>
           }
         >
-          {ramos.map((p, i) => (
-            <ProductTile key={p.id} product={p} title={p.name} wide={ramos.length % 2 === 1 && i === ramos.length - 1} />
+          {ramosInicio.map((p, i) => (
+            <ProductTile key={p.id} product={p} title={p.name} wide={ramosInicio.length % 2 === 1 && i === ramosInicio.length - 1} />
           ))}
         </Shelf>
 
