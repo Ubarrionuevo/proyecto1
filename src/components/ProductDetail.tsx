@@ -43,6 +43,7 @@ export default function ProductDetail({ data }: { data: ProductPageData }) {
     { name: product.name },
   ];
   const faqs = productFaqs[product.id] ?? [];
+  const singlePhoto = product.images.length + (product.video ? 1 : 0) === 1;
 
   return (
     <main className="min-h-dvh bg-paper text-ink">
@@ -81,13 +82,21 @@ export default function ProductDetail({ data }: { data: ProductPageData }) {
         </div>
         {product.tag && <p className="label text-berry mt-2">{product.tag}</p>}
 
-        {/* Galería: en el celular es una fila que se desliza con el dedo; desde
+        {/* Una sola foto: va centrada. Con más, galería: en el celular es una fila que se desliza con el dedo; desde
             tablet, una grilla. Fotos reales del producto. */}
-        <ul className="-mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 pr-8 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 lg:grid-cols-4 sm:gap-6 sm:overflow-visible sm:px-0 sm:pr-0">
+        <ul
+          className={
+            singlePhoto
+              ? 'mt-5 flex justify-center'
+              : '-mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 pr-8 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 lg:grid-cols-4 sm:gap-6 sm:overflow-visible sm:px-0 sm:pr-0'
+          }
+        >
           {product.images.map((image, i) => (
             <li
               key={image.src}
-              className="brut-sm relative aspect-[4/5] w-[82%] shrink-0 snap-start overflow-hidden rounded-xl bg-paper-deep sm:w-auto"
+              className={`brut-sm relative aspect-[4/5] overflow-hidden rounded-xl bg-paper-deep ${
+                singlePhoto ? 'w-full max-w-sm' : 'w-[82%] shrink-0 snap-start sm:w-auto'
+              }`}
             >
               <Image
                 src={image.src}
