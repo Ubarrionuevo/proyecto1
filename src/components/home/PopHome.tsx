@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowIcon, StarIcon } from '@/components/Icons';
+import ReviewStack from '@/components/home/ReviewStack';
 import { cajas, clientPhotos, desayunos, getWhatsAppUrl, productTopic, ramos, type Product } from '@/lib/products';
 import { productPageById } from '@/lib/product-pages';
 import { fmtHour } from '@/lib/origins';
@@ -286,24 +287,8 @@ export function ReviewPop() {
           <span className="pop-kicker">en Google</span>
         </div>
       </div>
-      {/* Fila que se desliza con el dedo; cada tarjeta deja ver la siguiente. */}
-      <ul className="mx-auto mt-4 flex max-w-xl snap-x snap-mandatory items-start gap-3 overflow-x-auto scroll-px-4 px-4 pb-3 pr-6 [scrollbar-width:none]">
-        {reviewList.map((r) => (
-          <li key={r.name} className="w-[86%] shrink-0 snap-start sm:w-[80%]">
-            <figure className="brut rounded-xl bg-white p-5">
-              <span className="flex gap-0.5" aria-label="5 estrellas">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <StarIcon key={i} className="h-4 w-4 text-fuchsia" />
-                ))}
-              </span>
-              <blockquote className="mt-2 text-base leading-relaxed">“{r.text}”</blockquote>
-              <figcaption className="pop-kicker mt-3 text-plum-soft">{r.name}</figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
-      <div className="mx-auto max-w-xl px-4">
-        <p className="text-xs font-bold text-plum-soft">Deslizá para leer más →</p>
+      <div className="mx-auto mt-4 max-w-xl px-4">
+        <ReviewStack reviews={reviewList} />
         {siteConfig.googleMapsUrl && (
           <a
             href={siteConfig.googleMapsUrl}

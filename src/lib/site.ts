@@ -36,7 +36,8 @@ export const siteConfig = {
      sigue publicada porque es evergreen. */
   seasonalBanner: { enabled: true, label: 'Navidad', href: '/navidad' },
   googleRating: '5.0',
-  googleReviews: 58,
+  /* Texto tal cual se muestra ("+60 opiniones"). Actualizado 16/12/2026: la ficha tiene 60. */
+  googleReviews: '+60',
   /* Ficha real de Google Maps (verificada). Se usa para el enlace de opiniones
      y para el bloque de reseñas: al tocar, abre la ficha del negocio. */
   googleMapsUrl:
