@@ -111,9 +111,12 @@ function Shelf({ id, title, intro, children }: { id: string; title: string; intr
 }
 
 /* Ramos del inicio: el mismo orden que el catálogo, sin el futbolero ni el
-   ramo con oso (pedido del dueño, 16/12/2026; siguen en su ficha, la página de
-   ramos y el catálogo). Si quedan impares, el último ocupa todo el ancho. */
-const ramosInicio = ramos.filter((r) => r.id !== 'ramo-futbolero' && r.id !== 'ramo-oso');
+   ramo con oso (pedido del dueño, 16/12/2026) y sin el de cumpleaños, que se ve
+   igual al celeste. Siguen en su ficha, la página de ramos y el catálogo. Son
+   10: par, para que la grilla quede completa. Si quedan impares, el último
+   ocupa todo el ancho. */
+const fueraDelInicio = ['ramo-futbolero', 'ramo-oso', 'ramo-de-cumpleanos'];
+const ramosInicio = ramos.filter((r) => !fueraDelInicio.includes(r.id));
 
 export function Vitrina() {
   return (

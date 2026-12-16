@@ -108,7 +108,6 @@ const ramosBase: Product[] = [
     detail:
       'Todo chocolate, con envuelto fino y un moño que no se deshace en el camino. Se ve premium incluso sin decir el precio.',
     images: [
-      { src: '/ramo-chocolates-catamarca-3.webp', alt: 'Ramo de chocolates Bon o Bon, Tita y Chocotorta en papel fucsia, para regalar en Catamarca' },
       { src: '/ramo-chocolates-catamarca-4.webp', alt: 'Ramo de chocolates en papel verde agua con tarjeta de cumpleaños' },
     ],
     video: '/video-ramo-chocolates-catamarca.mp4',
@@ -186,6 +185,8 @@ const ramosNuevos: Product[] = [
   papel('ramo-transparente-rosa', 'Ramo transparente rosa', 'Golosinas en papel rosa transparente, con moño y tarjeta.', '/ramo-comun-golosinas-catamarca-8.webp', 'Ramo de golosinas en papel rosa transparente con tarjeta de amor'),
   papel('ramo-transparente-amarillo', 'Ramo transparente amarillo', 'Golosinas en papel amarillo transparente, con moño rojo y tarjeta.', '/ramo-comun-golosinas-catamarca-9.webp', 'Ramo de golosinas en papel amarillo transparente con moño rojo'),
   papel('ramo-fucsia', 'Ramo fucsia', 'Golosinas en papel fucsia, con moño rosa y tarjeta.', '/ramo-comun-golosinas-catamarca-4.webp', 'Ramo de golosinas envuelto en papel fucsia con moño rosa, listo para regalar en Catamarca'),
+  papel('ramo-cono-corazones', 'Ramo en cono con corazones', 'Golosinas en un cono rosa con corazones blancos, globo de corazón y tarjeta.', '/ramo-comun-golosinas-catamarca-1.webp', 'Ramo de golosinas en cono rosa con corazones blancos y globo de corazón rojo'),
+  papel('ramo-cono-violeta', 'Ramo en cono violeta', 'Golosinas en un cono violeta con corazones, globo de corazón y tarjeta.', '/ramo-comun-golosinas-catamarca-2.webp', 'Ramo de golosinas en cono violeta con corazones blancos y globo de corazón rojo'),
   papel('ramo-de-cumpleanos', 'Ramo de cumpleaños', 'Golosinas en papel celeste, con la tarjeta de Feliz Cumpleaños.', '/ramo-comun-golosinas-catamarca-11.webp', 'Ramo de golosinas con tarjeta de Feliz Cumpleaños, envuelto en papel celeste transparente'),
 ];
 
@@ -198,6 +199,8 @@ const ramoOrder = [
   'ramo-transparente-rosa',
   'ramo-transparente-amarillo',
   'ramo-fucsia',
+  'ramo-cono-corazones',
+  'ramo-cono-violeta',
   'ramo-de-cumpleanos',
   'ramo-chocolates',
   'ramo-peluche',

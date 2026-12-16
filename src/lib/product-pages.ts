@@ -178,6 +178,30 @@ export const productPages: Record<string, ProductPageData> = {
     occasions:
       'Su cumpleaños, también cuando no podés estar: lo pedís desde donde estés y lo llevamos a su puerta.',
   },
+  'ramo-en-cono-con-corazones': {
+    product: ramoById('ramo-cono-corazones'),
+    seoName: seoNameById['ramo-cono-corazones'],
+    categoryName: 'Ramos de golosinas',
+    categoryPath: '/ramos-de-golosinas-catamarca',
+    urlPath: hrefById['ramo-cono-corazones'],
+    related: relatedIn(ramos, 'ramo-cono-corazones'),
+    forWhom:
+      'Para tu pareja o para alguien que querés mucho: el cono con corazones y el globo dicen lo que sentís antes de que lea la tarjeta.',
+    occasions:
+      'Un aniversario, San Valentín, un cumpleaños o un “te quiero” sin fecha. Va solo o sumado a un desayuno.',
+  },
+  'ramo-en-cono-violeta': {
+    product: ramoById('ramo-cono-violeta'),
+    seoName: seoNameById['ramo-cono-violeta'],
+    categoryName: 'Ramos de golosinas',
+    categoryPath: '/ramos-de-golosinas-catamarca',
+    urlPath: hrefById['ramo-cono-violeta'],
+    related: relatedIn(ramos, 'ramo-cono-violeta'),
+    forWhom:
+      'Para quien ama el violeta: golosinas en un cono con corazones, globo y una tarjeta con tus palabras.',
+    occasions:
+      'Un cumpleaños, un aniversario o un mimo sin motivo. Va solo o sumado a un desayuno.',
+  },
   /* Cajas: no tienen landing propia, así que la categoría es la página de regalos. */
   'corazon-transparente': {
     product: cajas[0],

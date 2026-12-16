@@ -435,11 +435,13 @@ export const productFaqs: Record<string, FaqItem[]> = {
       a: pagoPorTransferencia,
     },
   ],
-  'ramo-transparente-celeste': ramoPapelFaqs('celeste transparente'),
-  'ramo-transparente-rosa': ramoPapelFaqs('rosa transparente'),
-  'ramo-transparente-amarillo': ramoPapelFaqs('amarillo transparente'),
-  'ramo-fucsia': ramoPapelFaqs('fucsia'),
-  'ramo-de-cumpleanos': ramoPapelFaqs('celeste, con la tarjeta de Feliz Cumpleaños'),
+  'ramo-transparente-celeste': ramoPapelFaqs('papel celeste transparente'),
+  'ramo-transparente-rosa': ramoPapelFaqs('papel rosa transparente'),
+  'ramo-transparente-amarillo': ramoPapelFaqs('papel amarillo transparente'),
+  'ramo-fucsia': ramoPapelFaqs('papel fucsia'),
+  'ramo-cono-corazones': ramoPapelFaqs('un cono rosa con corazones, con globo de corazón'),
+  'ramo-cono-violeta': ramoPapelFaqs('un cono violeta con corazones, con globo de corazón'),
+  'ramo-de-cumpleanos': ramoPapelFaqs('papel celeste, con la tarjeta de Feliz Cumpleaños'),
   'corazon-transparente': cajaFaqs(
     '¿Qué trae el corazón transparente?',
     'Bombones y chocolates dentro de un corazón transparente, con moño dorado y una tarjeta para tu mensaje.'
@@ -463,7 +465,7 @@ function ramoPapelFaqs(papel: string): FaqItem[] {
   return [
     {
       q: '¿Qué trae este ramo?',
-      a: `Golosinas de todo tipo armadas en forma de ramo, en papel ${papel}, con moño y una tarjeta para tu mensaje.`,
+      a: `Golosinas de todo tipo armadas en forma de ramo, en ${papel}, con moño y una tarjeta para tu mensaje.`,
     },
     {
       q: '¿Lo puedo pedir en otro color?',

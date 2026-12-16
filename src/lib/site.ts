@@ -124,6 +124,8 @@ export const productLinks = [
   { id: 'ramo-transparente-rosa', href: '/ramos/ramo-transparente-rosa', label: 'Ramo de golosinas transparente rosa' },
   { id: 'ramo-transparente-amarillo', href: '/ramos/ramo-transparente-amarillo', label: 'Ramo de golosinas transparente amarillo' },
   { id: 'ramo-fucsia', href: '/ramos/ramo-fucsia', label: 'Ramo de golosinas fucsia' },
+  { id: 'ramo-cono-corazones', href: '/ramos/ramo-en-cono-con-corazones', label: 'Ramo de golosinas en cono con corazones' },
+  { id: 'ramo-cono-violeta', href: '/ramos/ramo-en-cono-violeta', label: 'Ramo de golosinas en cono violeta' },
   { id: 'ramo-de-cumpleanos', href: '/ramos/ramo-de-cumpleanos', label: 'Ramo de golosinas de cumpleaños' },
   { id: 'corazon-transparente', href: '/cajas/corazon-transparente', label: 'Corazón transparente con bombones' },
   { id: 'caja-ventana-corazon', href: '/cajas/caja-ventana-corazon', label: 'Caja de ventana de corazón con chocolates' },
