@@ -435,6 +435,11 @@ export const productFaqs: Record<string, FaqItem[]> = {
       a: pagoPorTransferencia,
     },
   ],
+  'ramo-transparente-celeste': ramoPapelFaqs('celeste transparente'),
+  'ramo-transparente-rosa': ramoPapelFaqs('rosa transparente'),
+  'ramo-transparente-amarillo': ramoPapelFaqs('amarillo transparente'),
+  'ramo-fucsia': ramoPapelFaqs('fucsia'),
+  'ramo-de-cumpleanos': ramoPapelFaqs('celeste, con la tarjeta de Feliz Cumpleaños'),
   'corazon-transparente': cajaFaqs(
     '¿Qué trae el corazón transparente?',
     'Bombones y chocolates dentro de un corazón transparente, con moño dorado y una tarjeta para tu mensaje.'
@@ -452,6 +457,28 @@ export const productFaqs: Record<string, FaqItem[]> = {
     'Ferrero Rocher, alfajor, Rocklets y más chocolates, con moño y tarjeta. Por la ventana se ve todo lo que trae. Preguntanos por WhatsApp cómo la podés armar.'
   ),
 };
+
+/* Preguntas de los ramos nuevos: cambia solo el papel. */
+function ramoPapelFaqs(papel: string): FaqItem[] {
+  return [
+    {
+      q: '¿Qué trae este ramo?',
+      a: `Golosinas de todo tipo armadas en forma de ramo, en papel ${papel}, con moño y una tarjeta para tu mensaje.`,
+    },
+    {
+      q: '¿Lo puedo pedir en otro color?',
+      a: 'Sí. Decinos el color o el tema por WhatsApp y lo armamos a tu manera.',
+    },
+    {
+      q: '¿Lo puedo pedir desde otra provincia o desde otro país?',
+      a: fueraDeProvincia,
+    },
+    {
+      q: '¿Cómo se paga?',
+      a: pagoPorTransferencia,
+    },
+  ];
+}
 
 /* Las cinco preguntas de las cajas: qué trae (propia de cada una) y cuatro
    comunes con datos ya publicados en el sitio. */

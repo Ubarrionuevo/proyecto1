@@ -15,7 +15,12 @@ import { navidadFaqs } from '@/lib/faqs';
 import { pageMetadata } from '@/lib/seo';
 import { countryLinks, originLinks, siteConfig } from '@/lib/site';
 
-/* Evergreen: sin año en la URL, el H1 ni el texto, para reutilizarla cada año.
+/* Por ahora la página está en "Próximamente" (pedido del dueño, 16/12/2026): se
+   ve ambientada de Navidad, con el contenido nublado detrás de un cartel que
+   manda al Instagram. El contenido sigue en la página para no perder lo que ya
+   posiciona; para abrirla, sacar <ComingSoon> y el envoltorio `inert` borroso.
+
+   Evergreen: sin año en la URL, el H1 ni el texto, para reutilizarla cada año.
    Confirmado por el dueño (13/12/2026): se trabaja hasta el 24 de diciembre a
    las 20 h; el 25 no se toman pedidos ni se entrega. */
 
@@ -136,11 +141,89 @@ const mensajes = [
   '“Feliz Navidad, ma. El abrazo te lo debo; esto va en su lugar.”',
 ];
 
+/* Copos de nieve: posiciones fijas (no aleatorias) para que el HTML del
+   servidor y el del navegador coincidan. */
+const copos = Array.from({ length: 28 }, (_, i) => ({
+  left: (i * 37) % 100,
+  top: (i * 53) % 100,
+  size: 4 + ((i * 7) % 6),
+  delay: -((i * 1.3) % 9),
+  dur: 7 + ((i * 5) % 6),
+}));
+
+function Nieve() {
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-20 overflow-hidden">
+      {copos.map((c, i) => (
+        <span
+          key={i}
+          className="copo absolute rounded-full bg-white"
+          style={{
+            left: `${c.left}%`,
+            top: `${c.top - 10}%`,
+            width: c.size,
+            height: c.size,
+            animationDelay: `${c.delay}s`,
+            animationDuration: `${c.dur}s`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function ComingSoon() {
+  return (
+    <div className="pointer-events-none absolute inset-0 z-30">
+      <div className="sticky top-[18vh] flex justify-center px-5 pt-10">
+        <div className="pointer-events-auto relative w-full max-w-md rounded-3xl border-2 border-plum bg-[#0f5a3a] px-6 pb-8 pt-14 text-center text-white shadow-[8px_8px_0_#2b1530]">
+          {/* Guirnalda de luces */}
+          <div aria-hidden className="absolute inset-x-6 top-4 flex justify-between">
+            {['#e63946', '#ffe27a', '#ffffff', '#e63946', '#ffe27a', '#ffffff', '#e63946'].map((c, i) => (
+              <span key={i} className="luz h-3.5 w-3.5 rounded-full border border-plum" style={{ background: c, animationDelay: `${i * 0.25}s` }} />
+            ))}
+          </div>
+          <p className="inline-block -rotate-2 rounded-full border-2 border-plum bg-[#e63946] px-4 py-1.5 font-display text-sm font-bold uppercase tracking-wide">
+            Navidad en LaPrincesaCta
+          </p>
+          <p className="mt-4 font-display text-5xl font-extrabold leading-none tracking-tight sm:text-6xl">
+            Próxi&shy;mamente
+          </p>
+          <p className="mx-auto mt-4 max-w-xs text-base leading-snug text-white/90">
+            Estamos preparando los regalos de Navidad. Atentos a nuestro Instagram para enterarte
+            primero.
+          </p>
+          <a
+            href={siteConfig.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="brut-press mt-6 inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-plum bg-lemon px-6 text-lg font-bold text-plum shadow-[4px_4px_0_#2b1530]"
+          >
+            @laprincesa.cta
+          </a>
+          <p className="mt-5 text-sm text-white/80">
+            Mientras tanto, mirá el{' '}
+            <Link href="/catalogo" className="font-bold text-white underline underline-offset-2">
+              catálogo
+            </Link>
+            .
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function NavidadPage() {
   return (
-    <main className="min-h-dvh bg-paper text-ink">
+    <main className="min-h-dvh bg-[#0f5a3a] text-ink">
       <JsonLd data={[breadcrumbJsonLd(crumbs), faqJsonLd(navidadFaqs)]} />
       <Navbar />
+      <div className="relative overflow-hidden bg-[radial-gradient(circle_at_20%_10%,#1d7a50_0,transparent_45%),radial-gradient(circle_at_85%_60%,#7a1020_0,transparent_40%)]">
+        <Nieve />
+        <ComingSoon />
+        {/* Contenido nublado detrás del cartel: no se puede tocar ni enfocar. */}
+        <div inert className="pointer-events-none select-none opacity-60 blur-[7px]">
       <Breadcrumbs items={crumbs} />
 
       <section className="max-w-3xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-14">
@@ -338,6 +421,8 @@ export default function NavidadPage() {
         label="Dudas para Navidad"
         title="Preguntas antes de encargar tu regalo de Navidad."
       />
+        </div>
+      </div>
 
       <Footer />
       <FloatingWhatsApp topic="un regalo de Navidad" />

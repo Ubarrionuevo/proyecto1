@@ -13,6 +13,8 @@ const seoNameById: Record<string, string> = Object.fromEntries(
   productLinks.map((link) => [link.id, link.label])
 );
 
+const ramoById = (id: string) => ramos.find((r) => r.id === id)!;
+
 function relatedIn(list: typeof desayunos, currentId: string) {
   return list
     .filter((p) => p.id !== currentId)
@@ -45,7 +47,7 @@ export const productPages: Record<string, ProductPageData> = {
       'Un saludo de cumpleaños, un “gracias” o un “te extraño” cuando no podés estar ahí, y cualquier fecha en la que quieras llegar a su puerta a la mañana.',
   },
   'ramo-comun': {
-    product: ramos[0],
+    product: ramoById('ramo-comun'),
     seoName: seoNameById['ramo-comun'],
     categoryName: 'Ramos de golosinas',
     categoryPath: '/ramos-de-golosinas-catamarca',
@@ -57,7 +59,7 @@ export const productPages: Record<string, ProductPageData> = {
       'Un cumpleaños, un festejo en familia o un mimo sin motivo. Va solo o sumado a cualquier desayuno.',
   },
   'ramo-futbolero': {
-    product: ramos[1],
+    product: ramoById('ramo-futbolero'),
     seoName: seoNameById['ramo-futbolero'],
     categoryName: 'Ramos de golosinas',
     categoryPath: '/ramos-de-golosinas-catamarca',
@@ -69,7 +71,7 @@ export const productPages: Record<string, ProductPageData> = {
       'El cumpleaños de tu viejo, de tu hermano o de ese amigo con el que ves los partidos a la distancia, o el día en que su equipo juega una final.',
   },
   'ramo-de-chocolates': {
-    product: ramos[2],
+    product: ramoById('ramo-chocolates'),
     seoName: seoNameById['ramo-chocolates'],
     categoryName: 'Ramos de golosinas',
     categoryPath: '/ramos-de-golosinas-catamarca',
@@ -81,7 +83,7 @@ export const productPages: Record<string, ProductPageData> = {
       'Un aniversario, un agradecimiento o una fecha en la que querés quedar bien de verdad. Va solo o sumado a un desayuno.',
   },
   'ramo-con-oso': {
-    product: ramos[3],
+    product: ramoById('ramo-oso'),
     seoName: seoNameById['ramo-oso'],
     categoryName: 'Ramos de golosinas',
     categoryPath: '/ramos-de-golosinas-catamarca',
@@ -93,7 +95,7 @@ export const productPages: Record<string, ProductPageData> = {
       'Un aniversario, un cumpleaños o una reconciliación, y esos días en que la distancia pesa y querés que tenga algo tuyo cerca.',
   },
   'ramo-de-peluche': {
-    product: ramos[4],
+    product: ramoById('ramo-peluche'),
     seoName: seoNameById['ramo-peluche'],
     categoryName: 'Ramos de golosinas',
     categoryPath: '/ramos-de-golosinas-catamarca',
@@ -105,7 +107,7 @@ export const productPages: Record<string, ProductPageData> = {
       'Un cumpleaños, un saludo de felicidades o un mimo sin motivo. Va solo o sumado a un desayuno.',
   },
   'ramo-para-egresados': {
-    product: ramos[5],
+    product: ramoById('ramo-egresados'),
     seoName: seoNameById['ramo-egresados'],
     categoryName: 'Ramos de golosinas',
     categoryPath: '/ramos-de-golosinas-catamarca',
@@ -115,6 +117,66 @@ export const productPages: Record<string, ProductPageData> = {
       'Para el egresado o la egresada del secundario, del terciario o de la facu: golosinas para festejar y una tarjeta que dice lo que ya sabés, que lo logró.',
     occasions:
       'El acto de colación, la entrega de diplomas, el último día de clases o la cena de egresados. También para mandárselo desde lejos si no llegás al acto.',
+  },
+  'ramo-transparente-celeste': {
+    product: ramoById('ramo-transparente-celeste'),
+    seoName: seoNameById['ramo-transparente-celeste'],
+    categoryName: 'Ramos de golosinas',
+    categoryPath: '/ramos-de-golosinas-catamarca',
+    urlPath: hrefById['ramo-transparente-celeste'],
+    related: relatedIn(ramos, 'ramo-transparente-celeste'),
+    forWhom:
+      'Para quien le gusta un regalo prolijo y luminoso: el papel transparente deja ver todas las golosinas, y la tarjeta lleva tus palabras.',
+    occasions:
+      'Un “te extraño”, un cumpleaños o un saludo desde lejos. Va solo o sumado a un desayuno.',
+  },
+  'ramo-transparente-rosa': {
+    product: ramoById('ramo-transparente-rosa'),
+    seoName: seoNameById['ramo-transparente-rosa'],
+    categoryName: 'Ramos de golosinas',
+    categoryPath: '/ramos-de-golosinas-catamarca',
+    urlPath: hrefById['ramo-transparente-rosa'],
+    related: relatedIn(ramos, 'ramo-transparente-rosa'),
+    forWhom:
+      'Para tu pareja, tu mamá o tu amiga: el rosa transparente deja ver todo lo que trae, con moño y tarjeta.',
+    occasions:
+      'Un aniversario, un cumpleaños o un mimo sin motivo. Va solo o sumado a un desayuno.',
+  },
+  'ramo-transparente-amarillo': {
+    product: ramoById('ramo-transparente-amarillo'),
+    seoName: seoNameById['ramo-transparente-amarillo'],
+    categoryName: 'Ramos de golosinas',
+    categoryPath: '/ramos-de-golosinas-catamarca',
+    urlPath: hrefById['ramo-transparente-amarillo'],
+    related: relatedIn(ramos, 'ramo-transparente-amarillo'),
+    forWhom:
+      'Para alegrarle el día a alguien: el amarillo transparente con moño rojo se ve desde lejos.',
+    occasions:
+      'Un cumpleaños, un agradecimiento o una felicitación. Va solo o sumado a un desayuno.',
+  },
+  'ramo-fucsia': {
+    product: ramoById('ramo-fucsia'),
+    seoName: seoNameById['ramo-fucsia'],
+    categoryName: 'Ramos de golosinas',
+    categoryPath: '/ramos-de-golosinas-catamarca',
+    urlPath: hrefById['ramo-fucsia'],
+    related: relatedIn(ramos, 'ramo-fucsia'),
+    forWhom:
+      'Para quien ama los colores fuertes: golosinas en papel fucsia, con moño y tarjeta.',
+    occasions:
+      'Un cumpleaños, un aniversario o un mimo sin motivo. Va solo o sumado a un desayuno.',
+  },
+  'ramo-de-cumpleanos': {
+    product: ramoById('ramo-de-cumpleanos'),
+    seoName: seoNameById['ramo-de-cumpleanos'],
+    categoryName: 'Ramos de golosinas',
+    categoryPath: '/ramos-de-golosinas-catamarca',
+    urlPath: hrefById['ramo-de-cumpleanos'],
+    related: relatedIn(ramos, 'ramo-de-cumpleanos'),
+    forWhom:
+      'Para el cumpleañero o la cumpleañera: golosinas para festejar y la tarjeta de Feliz Cumpleaños.',
+    occasions:
+      'Su cumpleaños, también cuando no podés estar: lo pedís desde donde estés y lo llevamos a su puerta.',
   },
   /* Cajas: no tienen landing propia, así que la categoría es la página de regalos. */
   'corazon-transparente': {

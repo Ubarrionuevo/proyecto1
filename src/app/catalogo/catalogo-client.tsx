@@ -122,7 +122,7 @@ export default function CatalogoClient() {
 
           <ReadMore summary="Más sobre el catálogo" className="mt-6">
             <p className="text-sm leading-relaxed text-ink-soft max-w-prose">
-              Dos desayunos sorpresa —caja de madera o de cartón—, cinco ramos de golosinas y tres cajas de regalo con chocolates, cada
+              Dos desayunos sorpresa —caja de madera o de cartón—, {ramos.length} ramos de golosinas y {cajas.length} cajas de regalo con chocolates, cada
               uno con su ficha y su botón para pedir por WhatsApp. Por cantidades, temas especiales
               o entrega en otra ciudad, consultanos.
             </p>

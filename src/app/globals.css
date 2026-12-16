@@ -661,3 +661,19 @@ h4,
 @media (prefers-reduced-motion: reduce) {
   .burger > span { transition: none; }
 }
+
+/* ── Navidad: nieve y luces del cartel "Próximamente" ─────────── */
+.copo { opacity: .85; }
+.luz { box-shadow: 0 0 10px currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .copo { animation: nieve linear infinite; }
+  .luz { animation: titila 1.6s ease-in-out infinite; }
+}
+@keyframes nieve {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(1.5rem, 60vh, 0); opacity: 0; }
+}
+@keyframes titila {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .35; }
+}

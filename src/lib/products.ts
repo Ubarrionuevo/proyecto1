@@ -52,14 +52,6 @@ export const desayunos: Product[] = [
         src: '/desayuno-sorpresa-caja-de-madera-catamarca.webp',
         alt: 'Desayuno sorpresa en caja de madera entregado a domicilio en Catamarca',
       },
-      {
-        src: '/foto-cliente-caja-madera-catamarca-1.webp',
-        alt: 'Desayuno en caja de madera recibido por una clienta en Catamarca',
-      },
-      {
-        src: '/foto-cliente-caja-madera-catamarca-2.webp',
-        alt: 'Caja de madera con desayuno completo para regalar',
-      },
     ],
     tag: 'La más pedida',
   },
@@ -75,21 +67,13 @@ export const desayunos: Product[] = [
         src: '/desayuno-sorpresa-caja-de-carton-catamarca.webp',
         alt: 'Desayuno sorpresa en caja de cartón premium entregado en Catamarca',
       },
-      {
-        src: '/foto-cliente-caja-carton-catamarca-1.webp',
-        alt: 'Desayuno en caja de cartón entregado a domicilio',
-      },
-      {
-        src: '/foto-cliente-caja-carton-catamarca-2.webp',
-        alt: 'Caja de cartón con desayuno sorpresa entregada en puerta',
-      },
     ],
   },
 ];
 
 /* ── Ramos de golosinas ──────────────────────────────────────── */
 
-export const ramos: Product[] = [
+const ramosBase: Product[] = [
   {
     id: 'ramo-comun',
     name: 'Ramo Común',
@@ -99,12 +83,6 @@ export const ramos: Product[] = [
       'Golosinas de todo tipo armadas en forma de ramo y envueltas para regalar. Es el que más enviamos a las familias.',
     images: [
       { src: '/ramo-comun-golosinas-catamarca-7.webp', alt: 'Ramo común de golosinas en papel rosa con corazones blancos, para regalar en Catamarca' },
-      { src: '/ramo-comun-golosinas-catamarca-8.webp', alt: 'Ramo de golosinas en papel rosa transparente con tarjeta de amor' },
-      { src: '/ramo-comun-golosinas-catamarca-9.webp', alt: 'Ramo de golosinas en papel amarillo transparente con moño rojo' },
-      { src: '/ramo-comun-golosinas-catamarca-10.webp', alt: 'Ramo de golosinas en papel celeste transparente con tarjeta Te extraño mucho' },
-      { src: '/ramo-comun-golosinas-catamarca-11.webp', alt: 'Ramo de golosinas con tarjeta de Feliz Cumpleaños, envuelto en papel transparente' },
-      { src: '/ramo-comun-golosinas-catamarca-4.webp', alt: 'Ramo común de golosinas envuelto en papel rosa, listo para regalar en Catamarca' },
-      { src: '/ramo-comun-golosinas-catamarca-5.webp', alt: 'Ramo de golosinas de cumpleaños envuelto en celeste, con tarjeta de saludo' },
     ],
     tag: 'Más vendido',
   },
@@ -119,10 +97,6 @@ export const ramos: Product[] = [
       {
         src: '/ramo-futbolero-golosinas-catamarca-1.webp',
         alt: 'Ramo futbolero de golosinas con camiseta y escudos del club',
-      },
-      {
-        src: '/ramo-futbolero-golosinas-catamarca-2.webp',
-        alt: 'Detalle de golosinas y escudos del ramo futbolero',
       },
     ],
   },
@@ -151,10 +125,6 @@ export const ramos: Product[] = [
       {
         src: '/ramo-oso-peluche-catamarca-1.webp',
         alt: 'Ramo con oso de peluche entre golosinas',
-      },
-      {
-        src: '/ramo-oso-peluche-catamarca-2.webp',
-        alt: 'Detalle del oso de peluche envuelto del ramo con oso',
       },
     ],
   },
@@ -197,6 +167,45 @@ export const ramos: Product[] = [
     tag: 'Temporada',
   },
 ];
+
+/* Ramos nuevos: el ramo común en otros papeles. Cada uno con su foto y su
+   ficha, para que en la ficha se vea solo ese ramo. El texto sale de lo que se
+   ve en la foto. */
+const papel = (id: string, name: string, description: string, src: string, alt: string): Product => ({
+  id,
+  name,
+  price: '',
+  description,
+  detail:
+    'Golosinas de todo tipo armadas en forma de ramo, con moño y una tarjeta para tu mensaje. Si lo querés en otro color, decinos por WhatsApp y lo armamos a tu manera.',
+  images: [{ src, alt }],
+});
+
+const ramosNuevos: Product[] = [
+  papel('ramo-transparente-celeste', 'Ramo transparente celeste', 'Golosinas en papel celeste transparente, con moño y tarjeta.', '/ramo-comun-golosinas-catamarca-10.webp', 'Ramo de golosinas en papel celeste transparente con tarjeta Te extraño mucho'),
+  papel('ramo-transparente-rosa', 'Ramo transparente rosa', 'Golosinas en papel rosa transparente, con moño y tarjeta.', '/ramo-comun-golosinas-catamarca-8.webp', 'Ramo de golosinas en papel rosa transparente con tarjeta de amor'),
+  papel('ramo-transparente-amarillo', 'Ramo transparente amarillo', 'Golosinas en papel amarillo transparente, con moño rojo y tarjeta.', '/ramo-comun-golosinas-catamarca-9.webp', 'Ramo de golosinas en papel amarillo transparente con moño rojo'),
+  papel('ramo-fucsia', 'Ramo fucsia', 'Golosinas en papel fucsia, con moño rosa y tarjeta.', '/ramo-comun-golosinas-catamarca-4.webp', 'Ramo de golosinas envuelto en papel fucsia con moño rosa, listo para regalar en Catamarca'),
+  papel('ramo-de-cumpleanos', 'Ramo de cumpleaños', 'Golosinas en papel celeste, con la tarjeta de Feliz Cumpleaños.', '/ramo-comun-golosinas-catamarca-11.webp', 'Ramo de golosinas con tarjeta de Feliz Cumpleaños, envuelto en papel celeste transparente'),
+];
+
+/* Orden de la vitrina: el de temporada, el común y los nuevos primero; el
+   futbolero y el ramo con oso, al final. */
+const ramoOrder = [
+  'ramo-egresados',
+  'ramo-comun',
+  'ramo-transparente-celeste',
+  'ramo-transparente-rosa',
+  'ramo-transparente-amarillo',
+  'ramo-fucsia',
+  'ramo-de-cumpleanos',
+  'ramo-chocolates',
+  'ramo-peluche',
+  'ramo-futbolero',
+  'ramo-oso',
+];
+const ramoPool = [...ramosBase, ...ramosNuevos];
+export const ramos: Product[] = ramoOrder.map((id) => ramoPool.find((r) => r.id === id)!);
 
 /* ── Cajas de regalo ─────────────────────────────────────────── */
 

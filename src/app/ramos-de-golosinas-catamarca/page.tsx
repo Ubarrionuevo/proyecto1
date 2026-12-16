@@ -122,12 +122,32 @@ export default function RamosPage() {
               {siteConfig.city}. Van solos o sumados a cualquier desayuno.
             </p>
             <p>
-              Tenemos cinco modelos. El{' '}
+              Tenemos {ramos.length} modelos. El{' '}
               <Link href="/ramos/ramo-comun" className="link-underline font-bold text-ink">
                 ramo común
               </Link>
               , el de siempre, con la combinación que más gusta y el que más enviamos a las
-              familias. El{' '}
+              familias. También en papel{' '}
+              <Link href="/ramos/ramo-transparente-celeste" className="link-underline font-bold text-ink">
+                celeste
+              </Link>
+              ,{' '}
+              <Link href="/ramos/ramo-transparente-rosa" className="link-underline font-bold text-ink">
+                rosa
+              </Link>{' '}
+              o{' '}
+              <Link href="/ramos/ramo-transparente-amarillo" className="link-underline font-bold text-ink">
+                amarillo
+              </Link>{' '}
+              transparente, el{' '}
+              <Link href="/ramos/ramo-fucsia" className="link-underline font-bold text-ink">
+                ramo fucsia
+              </Link>{' '}
+              y el{' '}
+              <Link href="/ramos/ramo-de-cumpleanos" className="link-underline font-bold text-ink">
+                ramo de cumpleaños
+              </Link>
+              , con su tarjeta. El{' '}
               <Link href="/ramos/ramo-futbolero" className="link-underline font-bold text-ink">
                 ramo futbolero
               </Link>
