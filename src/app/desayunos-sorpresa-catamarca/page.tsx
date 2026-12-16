@@ -7,13 +7,12 @@ import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Faq from '@/components/Faq';
 import JsonLd, { faqJsonLd, breadcrumbJsonLd, itemListJsonLd } from '@/components/JsonLd';
-import DeliveredPhotos from '@/components/DeliveredPhotos';
 import FarAwayLine from '@/components/FarAwayLine';
 import ProductCard, { ProductCardButton } from '@/components/ProductCard';
 import ReadMore from '@/components/ui/ReadMore';
 import StickerButton from '@/components/ui/StickerButton';
 import { desayunosFaqs } from '@/lib/faqs';
-import { clientPhotos, desayunos, getWhatsAppUrl } from '@/lib/products';
+import { desayunos, getWhatsAppUrl } from '@/lib/products';
 import { productPageById } from '@/lib/product-pages';
 import { siteConfig } from '@/lib/site';
 import { pageMetadata, ratingHook } from '@/lib/seo';
@@ -31,8 +30,6 @@ const crumbs = [
 ];
 
 const items = desayunos.map((product) => ({ product, page: productPageById[product.id] }));
-
-const deliveredPhotos = clientPhotos.filter((photo) => !photo.image.includes('-ramo-')).slice(0, 4);
 
 /* Primero los productos. El detalle de qué trae, la entrega y el pago está en
    las preguntas frecuentes: no repetirlo en párrafos. El bloque plegado lleva lo
@@ -170,8 +167,6 @@ export default function DesayunosPage() {
         </ReadMore>
         <SeasonalLink className="mt-8" />
       </section>
-
-      <DeliveredPhotos title="Desayunos que ya entregamos" photos={deliveredPhotos} />
 
       <Faq
         items={desayunosFaqs}

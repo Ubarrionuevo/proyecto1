@@ -7,13 +7,12 @@ import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Faq from '@/components/Faq';
 import JsonLd, { faqJsonLd, breadcrumbJsonLd, itemListJsonLd } from '@/components/JsonLd';
-import DeliveredPhotos from '@/components/DeliveredPhotos';
 import FarAwayLine from '@/components/FarAwayLine';
 import ProductCard, { ProductCardButton } from '@/components/ProductCard';
 import ReadMore from '@/components/ui/ReadMore';
 import StickerButton from '@/components/ui/StickerButton';
 import { ramosFaqs } from '@/lib/faqs';
-import { clientPhotos, ramos, getWhatsAppUrl } from '@/lib/products';
+import { ramos, getWhatsAppUrl } from '@/lib/products';
 import { productPageById } from '@/lib/product-pages';
 import { siteConfig } from '@/lib/site';
 import { pageMetadata, ratingHook } from '@/lib/seo';
@@ -31,8 +30,6 @@ const crumbs = [
 ];
 
 const items = ramos.map((ramo) => ({ ramo, page: productPageById[ramo.id] }));
-
-const deliveredPhotos = clientPhotos.filter((photo) => photo.image.includes('-ramo-'));
 
 /* Primero los productos. El detalle de qué traen y el pago está en las
    preguntas frecuentes: no repetirlo en párrafos. El bloque plegado presenta los
@@ -180,8 +177,6 @@ export default function RamosPage() {
         </ReadMore>
         <SeasonalLink className="mt-8" />
       </section>
-
-      <DeliveredPhotos title="Ramos que ya entregamos" photos={deliveredPhotos} />
 
       <Faq
         items={ramosFaqs}
