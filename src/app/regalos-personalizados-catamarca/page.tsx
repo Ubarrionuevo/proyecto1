@@ -16,8 +16,7 @@ import type { FaqItem } from '@/lib/faqs';
 
 /* Regalos personalizados: solo lo que ya está confirmado en la web (sabores,
    tema, decoración y mensaje a elección; taza personalizada y nota a mano en
-   los desayunos; ramo futbolero del club; tarjeta en las cajas de corazón;
-   cartas personalizadas). Nada de estampados, grabados ni nombres impresos:
+   los desayunos; ramo futbolero del club; tarjeta en las cajas de corazón). Nada de estampados, grabados ni nombres impresos:
    no es lo que se hace. */
 
 const path = '/regalos-personalizados-catamarca';
@@ -60,17 +59,12 @@ const opciones = [
       { href: '/cajas/corazon-transparente', name: 'Corazón transparente' },
     ],
   },
-  {
-    t: 'Una carta con tus palabras',
-    d: 'Con el nombre de quien la recibe y el mensaje que nos pases. Se puede sumar a cualquier regalo.',
-    links: [{ href: '/cartas-personalizadas', name: 'Cartas personalizadas' }],
-  },
 ];
 
 const pasos = [
   { n: '01', t: 'Contanos para quién es', d: 'El nombre, la ocasión y qué le gusta: sabores, colores, su club, lo que no come.' },
   { n: '02', t: 'Elegimos juntos', d: 'Te proponemos cómo armarlo y te pasamos el presupuesto por WhatsApp.' },
-  { n: '03', t: 'Nos pasás el mensaje', d: 'Para la nota, la tarjeta o la carta. Con tus palabras.' },
+  { n: '03', t: 'Nos pasás el mensaje', d: 'Para la nota o la tarjeta. Con tus palabras.' },
   { n: '04', t: 'Lo llevamos a su puerta', d: `En ${siteConfig.city}, el día y el horario que coordinemos. Si estás lejos, te mandamos foto o video.` },
 ];
 

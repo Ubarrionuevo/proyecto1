@@ -58,11 +58,7 @@ export default function SolutionSection() {
             <Link href="/catalogo" className="link-underline font-bold text-ink">
               catálogo de desayunos y ramos
             </Link>
-            . Y si querés sumarle un mensaje escrito a mano, también hacemos{' '}
-            <Link href="/cartas-personalizadas" className="link-underline font-bold text-ink">
-              cartas personalizadas
-            </Link>{' '}
-            para enviar a todo el país.
+            .
           </p>
         </ReadMore>
       </div>

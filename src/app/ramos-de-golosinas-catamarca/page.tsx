@@ -86,10 +86,6 @@ export default function RamosPage() {
             <Link href="/desayunos-sorpresa-catamarca" className="link-underline font-bold text-ink">
               desayuno sorpresa
             </Link>
-            , y podés acompañarlo con una{' '}
-            <Link href="/cartas-personalizadas" className="link-underline font-bold text-ink">
-              carta personalizada
-            </Link>
             .
           </p>
           <StickerButton

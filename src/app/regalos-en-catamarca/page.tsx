@@ -155,11 +155,7 @@ export default function RegalosEnCatamarcaPage() {
           ))}
         </dl>
         <p className="mt-6 text-base leading-relaxed text-ink-soft max-w-prose">
-          ¿Preferís decirlo por escrito? También hacemos{' '}
-          <Link href="/cartas-personalizadas" className="link-underline font-bold text-ink">
-            cartas personalizadas
-          </Link>
-          . Y para fechas puntuales, mirá los{' '}
+          Para fechas puntuales, mirá los{' '}
           <Link href="/navidad" className="link-underline font-bold text-ink">
             regalos de Navidad
           </Link>{' '}

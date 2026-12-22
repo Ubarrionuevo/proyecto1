@@ -9,7 +9,7 @@ import GoogleRating from './GoogleRating';
 /* Destinos principales: los dos que más venden, más la fecha de temporada
    mientras esté activa en siteConfig.
    Catálogo y Enviar regalo siguen accesibles desde el grupo "Más" del menú
-   mobile y desde el footer, sin competir en la barra. Cartas y Empresas quedan
+   mobile y desde el footer, sin competir en la barra. Empresas queda
    solo en el footer. */
 const { seasonalBanner } = siteConfig;
 const primaryLinks = [

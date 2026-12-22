@@ -105,7 +105,7 @@ export function itemListJsonLd(
   };
 }
 
-/* Service: para páginas de servicio (cartas personalizadas, regalos
+/* Service: para páginas de servicio (regalos personalizados, regalos
    empresariales). Declara el alcance real (ciudad/país) y el proveedor,
    sin precios ni valoraciones inventadas. */
 export function serviceJsonLd({

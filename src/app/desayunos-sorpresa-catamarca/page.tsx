@@ -86,10 +86,6 @@ export default function DesayunosPage() {
             Para un cumpleaños, un aniversario o darte un gusto un domingo. Podés sumarle un{' '}
             <Link href="/ramos-de-golosinas-catamarca" className="link-underline font-bold text-ink">
               ramo de golosinas
-            </Link>{' '}
-            o una{' '}
-            <Link href="/cartas-personalizadas" className="link-underline font-bold text-ink">
-              carta personalizada
             </Link>
             .
           </p>

@@ -59,7 +59,6 @@ function body() {
     `- [Regalos para el Día de la Madre](${url('/dia-de-la-madre')})`,
     `- [Regalos de Navidad](${url('/navidad')})`,
     `- [Regalos personalizados en Catamarca](${url('/regalos-personalizados-catamarca')})`,
-    `- [Cartas personalizadas](${url('/cartas-personalizadas')})`,
     `- [Regalos empresariales](${url('/regalos-empresariales')})`,
     '',
   ].join('\n');

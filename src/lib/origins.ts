@@ -252,7 +252,7 @@ export const origins: Record<'peru' | 'italia' | 'suiza' | 'provincias', OriginD
       },
       {
         q: '¿Puedo mandar un regalo a otra provincia?',
-        a: `No: los desayunos y los ramos se entregan solo en ${siteConfig.city}. Lo que sí sale a todo el país son las cartas personalizadas.`,
+        a: `No: los desayunos y los ramos se entregan solo en ${siteConfig.city}.`,
       },
       {
         q: '¿Cómo pago desde otra provincia?',

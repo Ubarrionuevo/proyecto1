@@ -43,7 +43,6 @@ const P = {
   corazon: { href: '/cajas/corazon-transparente', name: 'Corazón transparente con bombones' },
   ventana: { href: '/cajas/caja-ventana-corazon', name: 'Caja de ventana de corazón' },
   crema: { href: '/cajas/caja-crema-te-amo', name: 'Caja crema Te amo' },
-  cartas: { href: '/cartas-personalizadas', name: 'Cartas personalizadas' },
   hombre: { href: '/desayunos-sorpresa-para-hombre', name: 'Desayunos sorpresa para hombre' },
 };
 
@@ -94,8 +93,8 @@ const queRegalar: Guide[] = [
           },
           {
             t: 'La que guarda todas las tarjetas',
-            d: 'Sumale una carta personalizada con lo que nunca le dijiste en voz alta. Es lo que más se relee.',
-            links: [P.cartas],
+            d: 'Una caja de corazón con chocolates y una tarjeta con lo que nunca le dijiste en voz alta.',
+            links: [P.ventana],
           },
         ],
       },
@@ -350,8 +349,8 @@ const queRegalar: Guide[] = [
           },
           {
             t: 'Para alguien que tiene todo',
-            d: 'Un ramo de chocolates y una carta personalizada con lo que le querés decir en su día.',
-            links: [P.chocolates, P.cartas],
+            d: 'Un ramo de chocolates, o un desayuno con una nota escrita a mano con lo que le querés decir en su día.',
+            links: [P.chocolates, P.madera],
           },
         ],
       },
@@ -384,7 +383,7 @@ const queRegalar: Guide[] = [
     crumb: 'Qué regalar en un aniversario',
     title: 'Qué Regalar en un Aniversario: Ideas a Domicilio en Catamarca',
     description:
-      'Ideas para un aniversario de novios o de casados en Catamarca: desayuno sorpresa, chocolates en caja de corazón y cartas. Entrega a domicilio.',
+      'Ideas para un aniversario de novios o de casados en Catamarca: desayuno sorpresa, chocolates en caja de corazón y tarjeta. Entrega a domicilio.',
     h1: 'Qué regalar en un aniversario: ideas para celebrar en Catamarca',
     lead: [
       'En un aniversario el regalo es casi una excusa: lo importante es lo que dice. Por eso todas estas ideas van con un mensaje tuyo.',
@@ -404,11 +403,6 @@ const queRegalar: Guide[] = [
             d: 'Una caja con ventana de corazón, un corazón transparente o la caja crema Te amo.',
             links: [P.ventana, P.corazon, P.crema],
           },
-          {
-            t: 'Algo para guardar',
-            d: 'Una carta personalizada que repase lo que vivieron juntos.',
-            links: [P.cartas],
-          },
         ],
       },
       {
@@ -423,7 +417,7 @@ const queRegalar: Guide[] = [
     faqs: [
       {
         q: '¿Qué le regalo a mi pareja en nuestro aniversario?',
-        a: `Un desayuno sorpresa, chocolates en caja de corazón o una carta personalizada, entregados en ${city}.`,
+        a: `Un desayuno sorpresa o chocolates en caja de corazón, con tu mensaje, entregados en ${city}.`,
       },
       {
         q: '¿Puedo poner mi propio mensaje?',
@@ -575,7 +569,6 @@ const queRegalar: Guide[] = [
         ],
         items: [
           { t: 'Desayuno en caja de madera', d: 'La sorpresa del desayuno y una caja que se queda en su casa.', links: [P.madera] },
-          { t: 'Con una carta', d: 'Sumale una carta personalizada con lo que querés decirle en una fecha así.', links: [P.cartas] },
         ],
       },
       {
@@ -584,7 +577,7 @@ const queRegalar: Guide[] = [
           'Para papás y abuelos, muchas veces lo que más se valora es que alguien se acordó y se tomó el trabajo. Un desayuno en su casa y unas palabras escritas para él.',
         ],
         items: [
-          { t: 'Desayuno y carta', d: 'Un desayuno sorpresa con una carta personalizada de toda la familia.', links: [P.madera, P.cartas] },
+          { t: 'Desayuno con nota', d: 'Un desayuno sorpresa con una nota escrita a mano de parte de toda la familia.', links: [P.madera] },
           { t: 'Si es hincha de toda la vida', d: 'El ramo futbolero con los colores de su club.', links: [P.futbolero] },
         ],
       },
@@ -612,7 +605,7 @@ const queRegalar: Guide[] = [
       },
       {
         q: '¿Qué le regalo a un hombre de 50 o 60 años?',
-        a: 'Un desayuno en caja de madera, que después le queda para guardar cosas, y una carta personalizada con tu mensaje.',
+        a: 'Un desayuno en caja de madera, que después le queda para guardar cosas, con una nota escrita a mano con tu mensaje.',
       },
       {
         q: '¿El ramo futbolero se arma de cualquier club?',
@@ -700,14 +693,13 @@ const queRegalar: Guide[] = [
           { t: 'Un ramo de chocolates', d: 'Elegante y fácil de recibir: envuelto fino y moño.', links: [P.chocolates] },
           { t: 'Un ramo de golosinas', d: 'El ramo común, armado y envuelto para regalar.', links: [P.comun] },
           { t: 'Con un peluche', d: 'Para la seño de jardín, un ramo de peluche con conejito.', links: [P.peluche] },
-          { t: 'Con una carta', d: 'Una carta personalizada con los mensajes de los chicos.', links: [P.cartas] },
         ],
       },
       {
         h2: 'Si lo regalan entre todo el grado',
         list: [
           'Que una sola persona nos escriba por WhatsApp y coordine todo.',
-          'Juntá los mensajes de los chicos para la tarjeta o la carta.',
+          'Juntá los mensajes de los chicos para la tarjeta.',
           'Contanos el monto que juntaron y te decimos qué opciones entran.',
           'Coordinamos el día y el lugar de la entrega, siempre en la Capital de Catamarca.',
         ],
@@ -826,17 +818,10 @@ const como: Guide[] = [
           { t: 'Sin motivo', d: '"Ningún motivo. Me acordé de vos y listo."' },
         ],
       },
-      {
-        h2: 'Si querés decir más',
-        paragraphs: [
-          'En una tarjeta entra poco. Si tenés más para decir, una carta personalizada te da el espacio.',
-        ],
-        items: [{ t: 'Cartas personalizadas', d: 'Con el nombre de quien la recibe y tu mensaje.', links: [P.cartas] }],
-      },
     ],
     faqs: [
       { q: '¿Los regalos traen tarjeta?', a: 'Los desayunos traen una nota escrita a mano con tu mensaje, y las cajas con forma de corazón llevan tarjeta. Nos pasás el texto por WhatsApp.' },
-      { q: '¿Puedo mandar un mensaje más largo?', a: 'Sí: podés sumar una carta personalizada. Contanos por WhatsApp qué querés decirle.' },
+      { q: '¿Cómo les paso el mensaje?', a: 'Por WhatsApp, cuando hacés el pedido. Contanos qué querés decirle.' },
     ],
     whatsapp: 'un regalo con mensaje',
     cta: 'Quiero mandar un regalo con mi mensaje',

@@ -144,14 +144,10 @@ export default function EnviarRegaloPage() {
           confusiones con la diferencia horaria de donde estés.
         </p>
 
-        <h2 className="display-md mt-14 text-ink">Una nota o una carta con tu mensaje</h2>
+        <h2 className="display-md mt-14 text-ink">Una nota con tu mensaje</h2>
         <p className="mt-4 text-base leading-relaxed text-ink-soft max-w-prose">
-          Los desayunos traen una nota escrita a mano con lo que quieras decirle. Si necesitás más
-          espacio, mirá las{' '}
-          <Link href="/cartas-personalizadas" className="link-underline font-bold text-ink">
-            cartas personalizadas
-          </Link>
-          .
+          Los desayunos traen una nota escrita a mano con lo que quieras decirle. Nos pasás el texto
+          por WhatsApp cuando hacés el pedido.
         </p>
 
         <div className="mt-14 border-l-2 border-butter pl-5">

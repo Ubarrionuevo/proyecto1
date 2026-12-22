@@ -142,33 +142,6 @@ export const ramosFaqs: FaqItem[] = [
   },
 ];
 
-export const cartasFaqs: FaqItem[] = [
-  {
-    q: '¿A dónde envían las cartas?',
-    a: 'A todo el país. Despachamos la carta física a cualquier provincia de Argentina y coordinamos destino, dirección y fecha por WhatsApp.',
-  },
-  {
-    q: '¿Cómo personalizo la carta?',
-    a: 'Con el nombre de quien la recibe y el mensaje que querés decirle. Nos lo pasás y nosotras la preparamos con ese texto y la enviamos.',
-  },
-  {
-    q: '¿Puede ser una sorpresa?',
-    a: 'Sí. Si la persona no sabe que va a recibirla, coordinamos la entrega con vos para que la sorpresa salga bien.',
-  },
-  {
-    q: '¿Cuánto tarda en llegar?',
-    a: 'Depende del destino y del medio de envío, y no publicamos un plazo fijo. Escribinos con la fecha que necesitás y te confirmamos la disponibilidad.',
-  },
-  {
-    q: '¿Cómo se paga?',
-    a: 'Por transferencia, con el detalle del pedido que te pasamos por WhatsApp. Hablás directo con nosotras, sin intermediarios.',
-  },
-  {
-    q: '¿Hacen envíos al exterior?',
-    a: 'No: las cartas se envían dentro de Argentina. Si necesitás otro destino, escribinos y lo vemos.',
-  },
-];
-
 export const empresasFaqs: FaqItem[] = [
   {
     q: '¿Qué regalos pueden pedir las empresas?',
@@ -215,8 +188,8 @@ export const enviarRegaloFaqs: FaqItem[] = [
     a: `${horario} Coordinamos el día y el horario de la entrega por WhatsApp.`,
   },
   {
-    q: '¿Puedo agregar una carta?',
-    a: 'Sí. Los desayunos ya traen una nota escrita a mano con tu mensaje y también podés sumar una carta personalizada: contanos por WhatsApp qué querés decirle.',
+    q: '¿Puedo agregar un mensaje?',
+    a: 'Sí. Los desayunos traen una nota escrita a mano con tu mensaje: contanos por WhatsApp qué querés decirle.',
   },
   {
     q: '¿A qué lugares entregan?',
@@ -250,7 +223,7 @@ export const navidadFaqs: FaqItem[] = [
   },
   {
     q: '¿Puedo sumar una nota con mi saludo navideño?',
-    a: 'Sí. Los desayunos traen una nota escrita a mano: nos pasás el saludo y va adentro. Si querés algo más largo, también hacemos cartas personalizadas.',
+    a: 'Sí. Los desayunos traen una nota escrita a mano: nos pasás el saludo y va adentro.',
   },
   {
     q: '¿Cómo me entero de que se entregó?',
@@ -300,7 +273,7 @@ export const productFaqs: Record<string, FaqItem[]> = {
     },
     {
       q: '¿Puedo personalizar el mensaje?',
-      a: 'Sí. Contanos qué querés que diga la nota y lo armamos a tu manera. También podés sumarle una carta personalizada.',
+      a: 'Sí. Contanos qué querés que diga la nota y lo armamos a tu manera.',
     },
   ],
   'desayuno-caja-carton': [

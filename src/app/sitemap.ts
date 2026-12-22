@@ -14,7 +14,6 @@ const routes = [
   '/dia-de-la-madre',
   '/navidad',
   '/enviar-regalo-a-catamarca',
-  '/cartas-personalizadas',
   '/regalos-empresariales',
   '/regalos-personalizados-catamarca',
 ];

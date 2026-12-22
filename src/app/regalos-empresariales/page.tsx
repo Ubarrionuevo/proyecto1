@@ -122,11 +122,7 @@ export default function RegalosEmpresarialesPage() {
             hablás directo con nosotras, sin intermediarios.
           </p>
           <p>
-            Si además querés sumar una carta personalizada a cada regalo, mirá{' '}
-            <Link href="/cartas-personalizadas" className="link-underline font-bold text-ink">
-              cartas personalizadas
-            </Link>
-            . Y si querés ver las opciones una por una, está el{' '}
+            Si querés ver las opciones una por una, está el{' '}
             <Link href="/catalogo" className="link-underline font-bold text-ink">
               catálogo
             </Link>

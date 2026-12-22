@@ -174,10 +174,6 @@ export function Vitrina() {
           <Link href="/enviar-regalo-a-catamarca" className={plainLink}>
             Así se envía un regalo a Catamarca
           </Link>
-          . También hacemos{' '}
-          <Link href="/cartas-personalizadas" className={plainLink}>
-            cartas personalizadas
-          </Link>
           .
         </p>
       </div>
