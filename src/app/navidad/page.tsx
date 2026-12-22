@@ -15,14 +15,20 @@ import { navidadFaqs } from '@/lib/faqs';
 import { pageMetadata } from '@/lib/seo';
 import { countryLinks, originLinks, siteConfig } from '@/lib/site';
 
-/* Por ahora la página está en "Próximamente" (pedido del dueño, 16/12/2026): se
-   ve ambientada de Navidad, con el contenido nublado detrás de un cartel que
-   manda al Instagram. El contenido sigue en la página para no perder lo que ya
-   posiciona; para abrirla, sacar <ComingSoon> y el envoltorio `inert` borroso.
+/* La página está abierta hasta el 24/12 a las 20 h, cuando se cierran los
+   pedidos (pedido del dueño, 22/12/2026). Después vuelve sola al cartel de
+   "Próximamente", con el contenido nublado detrás. Para el año que viene,
+   cambiar `cierre`.
 
    Evergreen: sin año en la URL, el H1 ni el texto, para reutilizarla cada año.
    Confirmado por el dueño (13/12/2026): se trabaja hasta el 24 de diciembre a
    las 20 h; el 25 no se toman pedidos ni se entrega. */
+
+const cierre = Date.parse('2026-12-24T20:00:00-03:00');
+const estaAbierta = () => Date.now() < cierre;
+
+/* Se regenera cada 5 minutos para que el cierre se aplique sin publicar. */
+export const revalidate = 300;
 
 export const metadata: Metadata = pageMetadata({
   /* ≤60 caracteres para que Google no corte el título. */
@@ -73,7 +79,7 @@ const ideas = [
 const paraQuien = [
   {
     t: 'Regalos de Navidad para hombre',
-    d: 'Para tu papá, tu novio, tu hermano o un amigo: el ramo futbolero con camiseta y escudos de su equipo, un ramo de chocolates o un desayuno sorpresa para el 25 a la mañana.',
+    d: 'Para tu papá, tu novio, tu hermano o un amigo: el ramo futbolero con camiseta y escudos de su equipo, un ramo de chocolates o un desayuno sorpresa para el 24 a la mañana.',
     links: [
       { href: '/ramos/ramo-futbolero', name: 'Ramo futbolero' },
       { href: '/desayunos-sorpresa-para-hombre', name: 'Desayuno sorpresa para hombre' },
@@ -91,7 +97,7 @@ const paraQuien = [
   },
   {
     t: 'Regalos de Navidad para mamá',
-    d: 'Un desayuno sorpresa para que el 24 o el 25 arranque sin cocinar, con tu saludo escrito a mano en la nota. Si no llegás a la mesa, te mandamos la foto de la entrega.',
+    d: 'Un desayuno sorpresa para que el 24 arranque sin cocinar, con tu saludo escrito a mano en la nota. Si no llegás a la mesa, te mandamos la foto de la entrega.',
     links: [
       { href: '/desayunos/caja-de-madera', name: 'Desayuno en caja de madera' },
       { href: '/ramos/ramo-de-chocolates', name: 'Ramo de chocolates' },
@@ -120,8 +126,8 @@ const finDeAnio = [
     link: 'Ideas para la seño o el profe',
   },
   {
-    t: 'El desayuno del 25',
-    d: 'Para arrancar el día de Navidad con un desayuno sorpresa y tu saludo en la nota.',
+    t: 'El desayuno del 24',
+    d: 'Para arrancar la víspera de Navidad con un desayuno sorpresa y tu saludo en la nota.',
     href: '/desayunos-sorpresa-catamarca',
     link: 'Desayunos sorpresa en Catamarca',
   },
@@ -153,7 +159,7 @@ const copos = Array.from({ length: 28 }, (_, i) => ({
 
 function Nieve() {
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-20 overflow-hidden">
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       {copos.map((c, i) => (
         <span
           key={i}
@@ -172,17 +178,26 @@ function Nieve() {
   );
 }
 
+function Luces() {
+  return (
+    <div aria-hidden className="absolute inset-x-6 top-4 flex justify-between">
+      {['#e63946', '#ffe27a', '#ffffff', '#e63946', '#ffe27a', '#ffffff', '#e63946'].map((c, i) => (
+        <span
+          key={i}
+          className="luz h-3.5 w-3.5 rounded-full border border-plum"
+          style={{ background: c, animationDelay: `${i * 0.25}s` }}
+        />
+      ))}
+    </div>
+  );
+}
+
 function ComingSoon() {
   return (
     <div className="pointer-events-none absolute inset-0 z-30">
       <div className="sticky top-[18vh] flex justify-center px-5 pt-10">
         <div className="pointer-events-auto relative w-full max-w-md rounded-3xl border-2 border-plum bg-[#0f5a3a] px-6 pb-8 pt-14 text-center text-white shadow-[8px_8px_0_#2b1530]">
-          {/* Guirnalda de luces */}
-          <div aria-hidden className="absolute inset-x-6 top-4 flex justify-between">
-            {['#e63946', '#ffe27a', '#ffffff', '#e63946', '#ffe27a', '#ffffff', '#e63946'].map((c, i) => (
-              <span key={i} className="luz h-3.5 w-3.5 rounded-full border border-plum" style={{ background: c, animationDelay: `${i * 0.25}s` }} />
-            ))}
-          </div>
+          <Luces />
           <p className="inline-block -rotate-2 rounded-full border-2 border-plum bg-[#e63946] px-4 py-1.5 font-display text-sm font-bold uppercase tracking-wide">
             Navidad en LaPrincesaCta
           </p>
@@ -215,22 +230,44 @@ function ComingSoon() {
 }
 
 export default function NavidadPage() {
+  const abierta = estaAbierta();
   return (
-    <main className="min-h-dvh bg-[#0f5a3a] text-ink">
+    <main className="min-h-dvh bg-paper text-ink">
       <JsonLd data={[breadcrumbJsonLd(crumbs), faqJsonLd(navidadFaqs)]} />
       <Navbar />
-      <div className="relative overflow-hidden bg-[radial-gradient(circle_at_20%_10%,#1d7a50_0,transparent_45%),radial-gradient(circle_at_85%_60%,#7a1020_0,transparent_40%)]">
-        <Nieve />
-        <ComingSoon />
-        {/* Contenido nublado detrás del cartel: no se puede tocar ni enfocar. */}
-        <div inert className="pointer-events-none select-none opacity-60 blur-[7px]">
+      <div className="relative">
+        {!abierta && <ComingSoon />}
+        {/* Cerrada: contenido nublado detrás del cartel, no se puede tocar ni enfocar. */}
+        <div
+          inert={!abierta}
+          className={abierta ? undefined : 'pointer-events-none select-none opacity-60 blur-[7px]'}
+        >
       <Breadcrumbs items={crumbs} />
 
+      <section className="relative mt-4 overflow-hidden bg-[#0f5a3a] bg-[radial-gradient(circle_at_20%_10%,#1d7a50_0,transparent_45%),radial-gradient(circle_at_85%_90%,#7a1020_0,transparent_45%)] text-white">
+        <Nieve />
+        <Luces />
+        <div className="relative mx-auto max-w-3xl px-5 pb-12 pt-16 sm:px-8 sm:pb-16 sm:pt-20">
+          <p className="inline-block -rotate-2 rounded-full border-2 border-plum bg-[#e63946] px-4 py-1.5 font-display text-sm font-bold">
+            Pedidos hasta el 24/12 a las 20 h
+          </p>
+          <h1 className="display-lg mt-5 text-balance text-white">
+            Regalos de Navidad a domicilio en Catamarca
+          </h1>
+          <div className="mt-7">
+            <StickerButton
+              href={getWhatsAppUrl('un regalo de Navidad')}
+              size="lg"
+              className="!bg-lemon !text-plum"
+            >
+              Quiero un regalo de Navidad
+            </StickerButton>
+          </div>
+        </div>
+      </section>
+
       <section className="max-w-3xl mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-14">
-        <h1 className="display-lg text-ink text-balance">
-          Regalos de Navidad a domicilio en Catamarca
-        </h1>
-        <div className="mt-6 space-y-5 text-base leading-relaxed text-ink-soft max-w-prose">
+        <div className="space-y-5 text-base leading-relaxed text-ink-soft max-w-prose">
           <p className="text-ink">
             Desayunos sorpresa, ramos de golosinas y cajas con chocolates para regalar en Navidad,
             entregados a domicilio en {siteConfig.city}. Se piden por WhatsApp al{' '}
@@ -252,12 +289,6 @@ export default function NavidadPage() {
             no hacemos entregas. Los últimos días son los de más pedidos, así que escribinos con
             tiempo y reservá el día y el horario que necesitás.
           </p>
-        </div>
-
-        <div className="mt-8">
-          <StickerButton href={getWhatsAppUrl('un regalo de Navidad')} size="lg">
-            Quiero un regalo de Navidad
-          </StickerButton>
         </div>
 
         <h2 className="display-md mt-14 text-ink">Qué regalar en Navidad según para quién</h2>
@@ -319,8 +350,8 @@ export default function NavidadPage() {
             diciembre, hasta las 20 h.
           </li>
           <li>
-            <strong className="font-bold text-ink">Reservá con tiempo:</strong> el 24 y el 25 son
-            los días con más pedidos.
+            <strong className="font-bold text-ink">Reservá con tiempo:</strong> los días antes de
+            Navidad son los de más pedidos.
           </li>
           <li>
             <strong className="font-bold text-ink">El resto de diciembre:</strong>{' '}
