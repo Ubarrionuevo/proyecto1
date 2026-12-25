@@ -34,7 +34,7 @@ export const siteConfig = {
   /* Bloque de temporada en la home y link destacado en el navbar. Para
      apagarlo cuando termine la fecha, poner enabled en false: la página
      sigue publicada porque es evergreen. */
-  seasonalBanner: { enabled: true, label: 'Navidad', href: '/navidad' },
+  seasonalBanner: { enabled: false, label: 'Navidad', href: '/navidad' },
   googleRating: '5.0',
   /* Texto tal cual se muestra ("+60 opiniones"). Actualizado 16/12/2026: la ficha tiene 60. */
   googleReviews: '+60',
