@@ -18,8 +18,8 @@ import { siteConfig } from '@/lib/site';
 import { pageMetadata, ratingHook } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Desayunos Sorpresa a Domicilio en Catamarca | LaPrincesaCta',
-  description: `Desayunos sorpresa y box de desayuno a domicilio en Catamarca. ${ratingHook}. Te mandamos foto de la entrega. Pedí por WhatsApp, también desde el exterior.`,
+  title: 'Desayunos Sorpresa a Domicilio en Catamarca, con Taza y Nota',
+  description: `Desayuno sorpresa con café o té, delicias, taza y tu mensaje escrito a mano. Te mandamos foto de la entrega. ${ratingHook}. Pedilo por WhatsApp.`,
   path: '/desayunos-sorpresa-catamarca',
   image: desayunos[0].images[0],
 });
